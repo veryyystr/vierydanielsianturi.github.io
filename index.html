@@ -108,46 +108,43 @@
       font-size: 14px; color: var(--text-muted); max-width: 540px; margin: 10px auto 0;
     }
 
-    /* Original Split Hero Section (Left Identity + Right Live Oscilloscope Widget) */
+    /* Left-Aligned Hero Section (Signal Monitor Removed, Larger Bold Typography) */
     #home {
       min-height: 100vh; display: flex; align-items: center;
-      padding: 120px 0 60px; position: relative; z-index: 1;
-    }
-    .hero-split-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center;
-      width: 100%;
+      padding: 130px 0 70px; position: relative; z-index: 1;
     }
     .hero-left {
       text-align: left;
-      border-left: 3px solid var(--crimson-bright);
-      padding-left: 26px;
+      border-left: 3.5px solid var(--crimson-bright);
+      padding-left: 34px;
+      max-width: 860px;
     }
     .status-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
       color: var(--rose-soft); background: rgba(168, 28, 58, 0.22);
       border: 1px solid rgba(223, 138, 156, 0.35);
-      padding: 5px 14px; border-radius: 6px; margin-bottom: 18px;
-      letter-spacing: 1px;
+      padding: 6px 15px; border-radius: 6px; margin-bottom: 22px;
+      letter-spacing: 1.2px;
     }
     .status-dot {
       width: 7px; height: 7px; border-radius: 50%; background: var(--rose-soft);
       box-shadow: 0 0 8px var(--crimson-bright);
     }
     .hero-hello {
-      font-size: 18px; font-weight: 500; color: var(--text-muted); margin-bottom: 10px;
+      font-size: 21px; font-weight: 500; color: var(--text-muted); margin-bottom: 10px;
     }
 
-    /* Name Wrapper with Walking Little Person */
+    /* Large Name Display + Walking Little Person */
     .name-stage {
-      position: relative; display: inline-block; margin-bottom: 14px; padding-top: 26px;
+      position: relative; display: inline-block; margin-bottom: 18px; padding-top: 28px;
     }
     .hero-name {
-      font-size: 48px; font-weight: 800; line-height: 1.12; letter-spacing: -1.1px;
-      background: linear-gradient(90deg, #ffffff 0%, #f2ccd4 55%, #d4385a 100%);
+      font-size: 66px; font-weight: 800; line-height: 1.08; letter-spacing: -1.6px;
+      background: linear-gradient(90deg, #ffffff 0%, #f2ccd4 52%, #d4385a 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       border-bottom: 2px solid rgba(223, 138, 156, 0.28);
-      padding-bottom: 6px;
+      padding-bottom: 8px;
     }
 
     .walker-track {
@@ -155,13 +152,13 @@
       pointer-events: none; overflow: visible;
     }
     .little-walker {
-      position: absolute; bottom: 0; left: 0; width: 22px; height: 26px;
-      animation: walkAcross 11s linear infinite;
+      position: absolute; bottom: 0; left: 0; width: 23px; height: 27px;
+      animation: walkAcross 12s linear infinite;
     }
     @keyframes walkAcross {
       0% { left: 1%; transform: scaleX(1); }
-      48% { left: calc(99% - 22px); transform: scaleX(1); }
-      50% { left: calc(99% - 22px); transform: scaleX(-1); }
+      48% { left: calc(99% - 23px); transform: scaleX(1); }
+      50% { left: calc(99% - 23px); transform: scaleX(-1); }
       98% { left: 1%; transform: scaleX(-1); }
       100% { left: 1%; transform: scaleX(1); }
     }
@@ -173,26 +170,26 @@
     @keyframes legSwingR { from { transform: rotate(26deg); } to { transform: rotate(-26deg); } }
 
     .hero-sub {
-      font-size: 16px; color: var(--rose-soft); margin-bottom: 20px; min-height: 26px;
+      font-size: 20px; color: var(--rose-soft); margin-bottom: 20px; min-height: 30px; font-weight: 500;
     }
     .hero-sub span.typed-role {
       color: var(--crimson-bright); font-weight: 700;
     }
     .typed-cursor {
-      display: inline-block; width: 2px; height: 18px; background: var(--crimson-bright);
-      margin-left: 3px; vertical-align: middle; animation: blink 0.75s infinite;
+      display: inline-block; width: 2.5px; height: 21px; background: var(--crimson-bright);
+      margin-left: 4px; vertical-align: middle; animation: blink 0.75s infinite;
     }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
     .hero-summary {
-      font-size: 14px; color: var(--text-muted); max-width: 500px; margin-bottom: 30px; line-height: 1.7;
+      font-size: 16px; color: var(--text-muted); max-width: 650px; margin-bottom: 34px; line-height: 1.75;
     }
 
     /* Interactive Buttons */
-    .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 14px; }
+    .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 16px; margin-bottom: 38px; }
     .btn-interactive {
       position: relative; display: inline-flex; align-items: center; gap: 10px;
-      padding: 13px 26px; font-size: 13.5px; font-weight: 700;
+      padding: 15px 30px; font-size: 14px; font-weight: 700;
       text-decoration: none; letter-spacing: 0.4px; cursor: pointer;
       border-radius: 10px; overflow: hidden; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
       font-family: inherit;
@@ -224,48 +221,18 @@
       border-color: var(--rose-soft); color: #fff;
     }
 
-    /* Right Hero Card: Interactive Control System Oscilloscope */
-    .scope-card {
-      background: rgba(24, 10, 14, 0.86);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(223, 138, 156, 0.3);
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+    /* Subtle Hero Highlights Strip */
+    .hero-highlights {
+      display: flex; flex-wrap: wrap; gap: 28px;
+      padding-top: 22px; border-top: 1px solid rgba(223, 138, 156, 0.16);
     }
-    .scope-top {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--rose-soft);
-      margin-bottom: 12px;
+    .highlight-item span {
+      display: block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      color: var(--rose-mid); text-transform: uppercase; letter-spacing: 1px;
     }
-    .scope-screen {
-      width: 100%; height: 185px; background: #100508;
-      border: 1px solid rgba(223, 138, 156, 0.22);
-      border-radius: 12px; overflow: hidden; margin-bottom: 14px;
+    .highlight-item strong {
+      font-size: 14.5px; color: var(--text-white); font-weight: 700;
     }
-    .scope-screen canvas { width: 100%; height: 100%; display: block; }
-    .scope-controls {
-      display: flex; gap: 8px; margin-bottom: 14px;
-    }
-    .wave-btn {
-      flex: 1; padding: 7px 10px; border-radius: 8px;
-      background: rgba(168, 28, 58, 0.18); border: 1px solid rgba(223, 138, 156, 0.28);
-      color: var(--text-muted); font-family: 'JetBrains Mono', monospace;
-      font-size: 11px; cursor: pointer; transition: 0.2s;
-    }
-    .wave-btn.active, .wave-btn:hover {
-      background: var(--crimson-primary); color: #fff; border-color: var(--rose-soft);
-    }
-    .scope-metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .metric-box {
-      background: rgba(18, 7, 10, 0.8); border: 1px solid rgba(223, 138, 156, 0.18);
-      border-radius: 8px; padding: 8px 10px;
-    }
-    .metric-box span { display: block; font-size: 9.5px; color: var(--text-muted); }
-    .metric-box strong { font-size: 12.5px; color: var(--rose-soft); }
 
     /* Experience Grid (5 Items + 6th Slot Tab Menu) */
     .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -506,8 +473,9 @@
     .archive-proj-body { padding: 18px 20px; }
 
     @media (max-width: 900px) {
-      .hero-split-grid { grid-template-columns: 1fr; }
-      .hero-name { font-size: 36px; }
+      .hero-left { padding-left: 20px; }
+      .hero-name { font-size: 40px; }
+      .hero-sub { font-size: 16.5px; }
       .exp-grid, .proj-grid, .about-panel, .contact-grid, .cv-choice-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
@@ -534,80 +502,60 @@
     </nav>
   </div>
 
-  <!-- Original Split-Hero Section -->
+  <!-- Left-Aligned Hero Section (Clean, Bold Typography, Signal Monitor Removed) -->
   <header id="home">
     <div class="container">
-      <div class="hero-split-grid">
+      <div class="hero-left">
+        <div class="status-pill">
+          <span class="status-dot"></span> ELECTRICAL ENGINEERING • IT DEL '24
+        </div>
+        <div class="hero-hello">Hello, I'm</div>
 
-        <!-- Left Column: Identity + Walking Character on Name + CTAs -->
-        <div class="hero-left">
-          <div class="status-pill">
-            <span class="status-dot"></span> ELECTRICAL ENGINEERING • IT DEL '24
+        <div class="name-stage">
+          <div class="walker-track">
+            <svg class="little-walker" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="5" r="3.2" fill="#f2ccd4"/>
+              <line x1="11" y1="8.5" x2="11" y2="16.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+              <line class="walker-arm-l" x1="11" y1="10" x2="7" y2="15" stroke="#df8a9c" stroke-width="1.8" stroke-linecap="round"/>
+              <line class="walker-arm-r" x1="11" y1="10" x2="15" y2="15" stroke="#df8a9c" stroke-width="1.8" stroke-linecap="round"/>
+              <line class="walker-leg-l" x1="11" y1="16.5" x2="8" y2="24" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <line class="walker-leg-r" x1="11" y1="16.5" x2="14" y2="24" stroke="#d4385a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
           </div>
-          <div class="hero-hello">Hello, I'm</div>
-
-          <div class="name-stage">
-            <div class="walker-track">
-              <svg class="little-walker" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="11" cy="5" r="3.2" fill="#f2ccd4"/>
-                <line x1="11" y1="8.5" x2="11" y2="16.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-                <line class="walker-arm-l" x1="11" y1="10" x2="7" y2="15" stroke="#df8a9c" stroke-width="1.8" stroke-linecap="round"/>
-                <line class="walker-arm-r" x1="11" y1="10" x2="15" y2="15" stroke="#df8a9c" stroke-width="1.8" stroke-linecap="round"/>
-                <line class="walker-leg-l" x1="11" y1="16.5" x2="8" y2="24" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-                <line class="walker-leg-r" x1="11" y1="16.5" x2="14" y2="24" stroke="#d4385a" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h1 class="hero-name">Viery Daniel Sianturi</h1>
-          </div>
-
-          <p class="hero-sub">
-            Electrical Engineering Student &amp; <span class="typed-role" id="typedRole"></span><span class="typed-cursor"></span>
-          </p>
-
-          <p class="hero-summary">
-            Focusing on industrial process control, Distributed Control Systems (DCS), embedded microcontrollers, and real-time IoT instrumentation.
-          </p>
-
-          <div class="hero-cta-group">
-            <button onclick="openCvModal()" class="btn-interactive btn-crimson-solid">
-              View My Resume <i class="fas fa-file-lines" style="font-size:13px;"></i>
-            </button>
-            <a href="#projects" class="btn-interactive btn-crimson-outline">
-              <i class="fas fa-compass"></i> Explore
-            </a>
-          </div>
+          <h1 class="hero-name">Viery Daniel Sianturi</h1>
         </div>
 
-        <!-- Right Column: Interactive Control System Signal Oscilloscope -->
-        <div class="scope-card">
-          <div class="scope-top">
-            <span><i class="fas fa-wave-square"></i> SIGNAL &amp; CONTROL MONITOR</span>
-            <span style="color:#86efac;">● LIVE</span>
-          </div>
-          <div class="scope-screen">
-            <canvas id="scopeCanvas"></canvas>
-          </div>
-          <div class="scope-controls">
-            <button class="wave-btn active" onclick="setWaveMode('step', this)">PID Step</button>
-            <button class="wave-btn" onclick="setWaveMode('sine', this)">AC Sine</button>
-            <button class="wave-btn" onclick="setWaveMode('pwm', this)">PWM Duty</button>
-          </div>
-          <div class="scope-metrics">
-            <div class="metric-box">
-              <span>SETPOINT</span>
-              <strong>100.0 %</strong>
-            </div>
-            <div class="metric-box">
-              <span>SETTLING</span>
-              <strong id="metricVal">1.42 s</strong>
-            </div>
-            <div class="metric-box">
-              <span>DOMAIN</span>
-              <strong>DCS / MCU</strong>
-            </div>
-          </div>
+        <p class="hero-sub">
+          Electrical Engineering Student &amp; <span class="typed-role" id="typedRole"></span><span class="typed-cursor"></span>
+        </p>
+
+        <p class="hero-summary">
+          Focusing on industrial process control, Distributed Control Systems (DCS), embedded microcontrollers, and real-time IoT instrumentation.
+        </p>
+
+        <div class="hero-cta-group">
+          <button onclick="openCvModal()" class="btn-interactive btn-crimson-solid">
+            View My Resume <i class="fas fa-file-lines" style="font-size:13px;"></i>
+          </button>
+          <a href="#projects" class="btn-interactive btn-crimson-outline">
+            <i class="fas fa-compass"></i> Explore
+          </a>
         </div>
 
+        <div class="hero-highlights">
+          <div class="highlight-item">
+            <span>MAJOR</span>
+            <strong>Control Systems — IT Del</strong>
+          </div>
+          <div class="highlight-item">
+            <span>LABORATORY</span>
+            <strong>Circuits &amp; Physics Assistant</strong>
+          </div>
+          <div class="highlight-item">
+            <span>FOCUS AREAS</span>
+            <strong>DCS &bull; ESP32 &bull; Automation</strong>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -1057,7 +1005,6 @@
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
 
       traces.forEach(tr => {
-        // Draw static PCB trace line
         cCtx.strokeStyle = 'rgba(168, 28, 58, 0.14)';
         cCtx.lineWidth = 1.2;
         cCtx.beginPath();
@@ -1067,14 +1014,12 @@
         }
         cCtx.stroke();
 
-        // Draw solder pads at bends
         cCtx.fillStyle = 'rgba(223, 138, 156, 0.22)';
         cCtx.beginPath();
         cCtx.arc(tr.points[1].x, tr.points[1].y, 2.5, 0, Math.PI * 2);
         cCtx.arc(tr.points[2].x, tr.points[2].y, 2.5, 0, Math.PI * 2);
         cCtx.fill();
 
-        // Animate traveling electron pulse along trace
         tr.progress = (tr.progress + tr.speed) % 1;
         const segIdx = Math.min(2, Math.floor(tr.progress * 3));
         const segT = (tr.progress * 3) - segIdx;
@@ -1093,78 +1038,7 @@
     }
     drawCircuit();
 
-    // 4. Interactive Hero Oscilloscope Canvas
-    const sCanvas = document.getElementById('scopeCanvas');
-    const sCtx = sCanvas.getContext('2d');
-    let waveMode = 'step';
-    let phase = 0;
-
-    function setWaveMode(mode, btn) {
-      waveMode = mode;
-      document.querySelectorAll('.wave-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const mVal = document.getElementById('metricVal');
-      if (mode === 'step') mVal.textContent = '1.42 s';
-      if (mode === 'sine') mVal.textContent = '50.0 Hz';
-      if (mode === 'pwm') mVal.textContent = '75 % Duty';
-    }
-
-    function drawScope() {
-      sCanvas.width = sCanvas.parentElement.clientWidth;
-      sCanvas.height = sCanvas.parentElement.clientHeight;
-      const w = sCanvas.width;
-      const h = sCanvas.height;
-
-      sCtx.clearRect(0, 0, w, h);
-
-      // Oscilloscope subtle grid
-      sCtx.strokeStyle = 'rgba(223, 138, 156, 0.1)';
-      sCtx.lineWidth = 1;
-      for (let gx = 0; gx < w; gx += 28) {
-        sCtx.beginPath(); sCtx.moveTo(gx, 0); sCtx.lineTo(gx, h); sCtx.stroke();
-      }
-      for (let gy = 0; gy < h; gy += 28) {
-        sCtx.beginPath(); sCtx.moveTo(0, gy); sCtx.lineTo(w, gy); sCtx.stroke();
-      }
-
-      // Setpoint reference dashed line
-      sCtx.setLineDash([4, 4]);
-      sCtx.strokeStyle = 'rgba(242, 204, 212, 0.25)';
-      sCtx.beginPath();
-      sCtx.moveTo(0, h * 0.35);
-      sCtx.lineTo(w, h * 0.35);
-      sCtx.stroke();
-      sCtx.setLineDash([]);
-
-      // Active Waveform
-      sCtx.strokeStyle = '#d4385a';
-      sCtx.lineWidth = 2.4;
-      sCtx.beginPath();
-
-      for (let x = 0; x < w; x++) {
-        let y = h * 0.5;
-        const t = (x / w) * 6;
-        if (waveMode === 'step') {
-          // Damped PID step response curve
-          const resp = 1 - Math.exp(-1.1 * t) * Math.cos(3.4 * t - phase * 0.15);
-          y = h * 0.82 - resp * (h * 0.47);
-        } else if (waveMode === 'sine') {
-          y = h * 0.5 + Math.sin(x * 0.045 - phase) * (h * 0.3);
-        } else if (waveMode === 'pwm') {
-          const cycle = ((x * 0.045 - phase) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
-          y = cycle < Math.PI * 1.45 ? h * 0.25 : h * 0.75;
-        }
-        if (x === 0) sCtx.moveTo(x, y);
-        else sCtx.lineTo(x, y);
-      }
-      sCtx.stroke();
-
-      phase += 0.045;
-      requestAnimationFrame(drawScope);
-    }
-    drawScope();
-
-    // 5. Audio Player
+    // 4. Audio Player
     const audio = document.getElementById('bgAudio');
     const playBtn = document.getElementById('playPauseBtn');
     const playIcon = document.getElementById('playIcon');
@@ -1188,7 +1062,7 @@
       }
     });
 
-    // 6. About Me Interactive Tabs
+    // 5. About Me Interactive Tabs
     function switchAboutTab(tab, btn) {
       document.querySelectorAll('.about-tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1197,7 +1071,7 @@
       document.getElementById('about-tools').style.display = tab === 'tools' ? 'block' : 'none';
     }
 
-    // 7. Modals Control
+    // 6. Modals Control
     function openCvModal() { document.getElementById('cvModal').classList.add('open'); }
     function openExpTabModal() { document.getElementById('expTabModal').classList.add('open'); }
     function openProjTabModal() { document.getElementById('projTabModal').classList.add('open'); }
@@ -1251,7 +1125,7 @@
       document.getElementById('detailModal').classList.add('open');
     }
 
-    // 8. Active Navbar on Scroll
+    // 7. Active Navbar on Scroll
     const sections = document.querySelectorAll('header[id], section[id]');
     const navItems = document.querySelectorAll('.nav-item');
     window.addEventListener('scroll', () => {
