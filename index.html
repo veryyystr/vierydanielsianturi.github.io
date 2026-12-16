@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viery Daniel Sianturi — Electrical Engineering Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; color: #272829; background: #fff; }
+
+    /* Sidebar Kiri (Persis gaya iPortfolio) */
+    #header {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 300px;
+      background: #040b14; color: #fff; padding: 25px 20px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      z-index: 999; overflow-y: auto;
+    }
+    .profile img {
+      width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
+      border: 6px solid #2c2f3f; display: block; margin: 10px auto 15px;
+    }
+    .profile h1 { font-size: 20px; text-align: center; font-weight: 600; }
+    .social-links { display: flex; justify-content: center; gap: 10px; margin: 15px 0 25px; }
+    .social-links a {
+      width: 36px; height: 36px; border-radius: 50%; background: #212431;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: 0.3s; font-size: 15px;
+    }
+    .social-links a:hover { background: #149ddd; }
+
+    .nav-menu ul { list-style: none; }
+    .nav-menu li { margin-bottom: 12px; }
+    .nav-menu a {
+      display: flex; align-items: center; gap: 12px; color: #a8a9b4;
+      text-decoration: none; padding: 8px 12px; font-size: 15px; transition: 0.3s;
+    }
+    .nav-menu a i { font-size: 17px; color: #6f7180; width: 22px; }
+    .nav-menu a:hover, .nav-menu a.active { color: #fff; }
+    .nav-menu a:hover i, .nav-menu a.active i { color: #149ddd; }
+
+    .sidebar-footer { text-align: center; font-size: 12px; color: #a8a9b4; padding-top: 20px; }
+
+    /* Konten Utama Kanan */
+    #main { margin-left: 300px; }
+
+    /* Hero Banner */
+    #hero {
+      width: 100%; height: 100vh; position: relative;
+      background: linear-gradient(rgba(4, 11, 20, 0.72), rgba(4, 11, 20, 0.72)),
+                  url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      display: flex; flex-direction: column; justify-content: center; padding: 0 60px; color: #fff;
+    }
+    #hero h1 { font-size: 48px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+    #hero p { font-size: 22px; }
+    #hero span.typed { border-bottom: 3px solid #149ddd; padding-bottom: 3px; font-weight: 500; }
+
+    /* Section Umum */
+    section { padding: 60px 50px; }
+    .section-bg { background: #f5f8fd; }
+    .section-title { margin-bottom: 30px; }
+    .section-title h2 {
+      font-size: 30px; font-weight: 700; color: #173b6c;
+      padding-bottom: 12px; position: relative;
+    }
+    .section-title h2::after {
+      content: ''; position: absolute; left: 0; bottom: 0;
+      width: 50px; height: 3px; background: #149ddd;
+    }
+
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+
+    .resume-item {
+      padding: 0 0 20px 20px; border-left: 2px solid #1f5297; position: relative;
+    }
+    .resume-item::before {
+      content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      left: -8px; top: 0; background: #fff; border: 2px solid #1f5297;
+    }
+    .resume-item h4 { font-size: 17px; font-weight: 600; color: #050d18; text-transform: uppercase; }
+    .resume-item h5 {
+      display: inline-block; background: #e4edf9; padding: 4px 12px;
+      font-size: 13px; font-weight: 600; margin: 6px 0 10px;
+    }
+    .resume-item p, .resume-item li { font-size: 14px; line-height: 1.6; color: #444; }
+    .resume-item ul { padding-left: 18px; }
+
+    .card {
+      background: #fff; padding: 25px; border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.06); border-top: 3px solid #149ddd;
+      transition: transform 0.25s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card i.icon { font-size: 28px; color: #149ddd; margin-bottom: 12px; }
+    .card h3 { font-size: 18px; margin-bottom: 10px; color: #173b6c; }
+    .card p { font-size: 14px; line-height: 1.6; color: #555; }
+
+    .skill-badge {
+      display: inline-block; background: #e4edf9; color: #173b6c;
+      padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;
+      margin: 4px 4px 4px 0;
+    }
+
+    @media (max-width: 900px) {
+      #header { position: static; width: 100%; height: auto; }
+      #main { margin-left: 0; }
+      #hero { height: 70vh; padding: 0 25px; }
+      #hero h1 { font-size: 32px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      section { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar Kiri -->
+  <header id="header">
+    <div>
+      <div class="profile">
+        <!-- Ganti link gambar di bawah dengan foto profil Anda jika sudah di-upload -->
+        <img src="https://ui-avatars.com/api/?name=Viery+Sianturi&background=149ddd&color=fff&size=200" alt="Viery Daniel Sianturi">
+        <h1>Viery Daniel Sianturi</h1>
+        <div class="social-links">
+          <a href="https://github.com/veryyystr" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/vieryy" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#contact" title="Kontak"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#hero" class="active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+          <li><a href="#resume"><i class="fas fa-file-alt"></i> Resume</a></li>
+          <li><a href="#portfolio"><i class="fas fa-microchip"></i> Portfolio</a></li>
+          <li><a href="#blog"><i class="fas fa-book-open"></i> Catatan Teknis</a></li>
+          <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      &copy; 2026 Viery Daniel Sianturi
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main id="main">
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <h1>Viery Daniel Sianturi</h1>
+      <p>I'm <span class="typed" id="typed-text">Control Systems Engineer</span></p>
+    </section>
+
+    <!-- About & Skills -->
+    <section id="about">
+      <div class="section-title">
+        <h2>About</h2>
+        <p>Mahasiswa S1 Teknik Elektro di <strong>Institut Teknologi Del</strong> (Angkatan 2024, Peminatan <strong>Sistem Kendali</strong>) yang berfokus pada perancangan sistem tertanam (<em>embedded systems</em>), otomasi industri berbasis <em>Distributed Control System</em> (DCS), serta pemantauan berbasis IoT.</p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:12px; color:#173b6c;">Profil Singkat</h3>
+          <ul style="list-style:none; line-height:2; font-size:15px;">
+            <li><strong>Institusi:</strong> Institut Teknologi Del</li>
+            <li><strong>Program Studi:</strong> S1 Teknik Elektro (2024)</li>
+            <li><strong>Peminatan:</strong> Sistem Kendali (<em>Control Systems</em>)</li>
+            <li><strong>GitHub:</strong> <a href="https://github.com/veryyystr" target="_blank">github.com/veryyystr</a></li>
+            <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/vieryy" target="_blank">linkedin.com/in/vieryy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px; color:#173b6c;">Keahlian Teknis (Tech Stack)</h3>
+          <p style="font-size:14px; margin-bottom:8px;"><strong>Mikrokontroler & Kendali:</strong></p>
+          <span class="skill-badge">ESP32</span>
+          <span class="skill-badge">Arduino</span>
+          <span class="skill-badge">Distributed Control System (DCS)</span>
+
+          <p style="font-size:14px; margin:12px 0 8px;"><strong>Simulasi & Software:</strong></p>
+          <span class="skill-badge">Proteus</span>
+          <span class="skill-badge">Multisim</span>
+          <span class="skill-badge">Arduino IDE</span>
+          <span class="skill-badge">VS Code</span>
+
+          <p style="font-size:14px; margin:12px 0 8px;"><strong>Pemrograman & Data:</strong></p>
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">C / C++</span>
+          <span class="skill-badge">SQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume" class="section-bg">
+      <div class="section-title">
+        <h2>Resume</h2>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h3 style="margin-bottom:20px; color:#173b6c;">Pendidikan & Pengalaman</h3>
+          <div class="resume-item">
+            <h4>S1 Teknik Elektro — Sistem Kendali</h4>
+            <h5>2024 – Sekarang</h5>
+            <p><em>Institut Teknologi Del</em></p>
+          </div>
+          <div class="resume-item">
+            <h4>Peserta Magang Mandiri</h4>
+            <h5>Pengalaman Industri</h5>
+            <p><em>PT Pindo Deli</em></p>
+            <p>Terlibat langsung dalam pengamatan dan penerapan sistem operasional serta instrumentasi industri di lapangan.</p>
+          </div>
+          <div class="resume-item">
+            <h4>Asisten Praktikum Rangkaian Elektrik</h4>
+            <h5>Asisten Laboratorium</h5>
+            <p><em>Institut Teknologi Del</em></p>
+            <p>Membimbing mahasiswa dalam analisis rangkaian listrik serta penggunaan instrumen pengukuran laboratorium.</p>
+          </div>
+          <div class="resume-item">
+            <h4>Asisten Praktikum Fisika Dasar 1</h4>
+            <h5>Asisten Laboratorium</h5>
+            <p><em>Institut Teknologi Del</em></p>
+            <p>Mendampingi pelaksanaan praktikum fisika dasar dan mengevaluasi laporan percobaan mahasiswa.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin-bottom:20px; color:#173b6c;">Organisasi, Kompetisi & Sertifikasi</h3>
+          <div class="resume-item">
+            <h4>Kompetisi & Pelatihan</h4>
+            <h5>2026</h5>
+            <ul>
+              <li>Peserta Lomba <strong>ANGEL Hackathon Innovation 2026</strong></li>
+              <li>Partisipan Webinar Automation — <strong>UiPath x IOH</strong></li>
+              <li>Peserta Olimpiade Sains Nasional Kabupaten (OSN-K) Biologi</li>
+            </ul>
+          </div>
+          <div class="resume-item">
+            <h4>Organisasi Mahasiswa & Kepemimpinan</h4>
+            <h5>2024 – Sekarang</h5>
+            <ul>
+              <li>Anggota Himpunan Mahasiswa Teknik Elektro — IT Del</li>
+              <li>Anggota BEM Divisi Sarana dan Prasarana — IT Del</li>
+              <li>Ketua & Sekretaris Paskibraka — SMAN 5 Tualang</li>
+              <li>Danton LKBB — SMAN Plus Riau & Anggota OSIS SMAN 5 Tualang</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio">
+      <div class="section-title">
+        <h2>Portfolio Proyek</h2>
+        <p>Kumpulan proyek rekayasa elektronika, sistem tertanam, otomasi kendali, dan pengelolaan data.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <i class="fas fa-industry icon"></i>
+          <h3>Logika Kontrol Dua Tangki Berbasis DCS</h3>
+          <p>Simulasi pengendalian level air pada dua tangki menggunakan <em>Distributed Control System</em> (DCS) yang mengatur pompa dan katup secara otomatis berdasarkan ketinggian air.</p>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-water icon"></i>
+          <h3>Pengukur pH dan Suhu Air Berbasis Website</h3>
+          <p>Sistem pemantauan kualitas air berbasis sensor untuk mendeteksi tingkat pH dan suhu secara <em>real-time</em> yang ditampilkan langsung pada antarmuka web.</p>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-clock icon"></i>
+          <h3>Pemberi Makan Ikan Hias Otomatis</h3>
+          <p>Alat pemberi pakan ikan hias otomatis berbasis penjadwalan waktu untuk menjaga keteraturan pemberian pakan tanpa intervensi manual.</p>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-faucet icon"></i>
+          <h3>Dispenser Air Otomatis</h3>
+          <p>Perangkat elektronika yang mengalirkan air secara otomatis menggunakan sensor pendeteksi keberadaan wadah untuk efisiensi dan kenyamanan.</p>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-thermometer-half icon"></i>
+          <h3>Prototype Pengukur Suhu Ruangan</h3>
+          <p>Alat pemantau suhu ruangan berbasis sensor mikrokontroler untuk menampilkan kondisi termal lingkungan secara <em>real-time</em>.</p>
+        </div>
+
+        <div class="card">
+          <i class="fas fa-database icon"></i>
+          <h3>Penyusunan Data Berbasis SQL</h3>
+          <p>Perancangan skema tabel, penyimpanan, serta kueri pengolahan data menggunakan SQL agar informasi terstruktur dan mudah diakses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catatan Teknis / Blog -->
+    <section id="blog" class="section-bg">
+      <div class="section-title">
+        <h2>Catatan Teknis & Studi Kasus</h2>
+      </div>
+      <div class="card">
+        <h3>Studi Kasus: Logika Kontrol Level Dua Tangki Berbasis DCS</h3>
+        <p style="margin-bottom:10px; color:#149ddd; font-size:13px;">Sistem Kendali & Otomasi Industri</p>
+        <p>Dalam sistem proses industri, menjaga kestabilan level cairan antar tangki membutuhkan logika <em>interlock</em> antara sensor batas bawah (Low Level), batas atas (High Level), pompa pengisi, dan katup kontrol (<em>control valve</em>) pada arsitektur DCS untuk mencegah <em>overflow</em> sekaligus menjaga kontinuitas aliran.</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Tertarik berdiskusi seputar Sistem Kendali, Embedded Systems, IoT, atau peluang kolaborasi proyek? Silakan hubungi melalui tautan berikut:</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <i class="fab fa-linkedin icon"></i>
+          <h3>LinkedIn</h3>
+          <p><a href="https://www.linkedin.com/in/vieryy" target="_blank">www.linkedin.com/in/vieryy</a></p>
+        </div>
+        <div class="card">
+          <i class="fab fa-github icon"></i>
+          <h3>GitHub</h3>
+          <p><a href="https://github.com/veryyystr" target="_blank">github.com/veryyystr</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Efek Ketik Otomatis seperti iPortfolio -->
+  <script>
+    const roles = ["Control Systems Engineer", "Embedded Systems Enthusiast", "IoT & DCS Developer", "Electrical Engineering Student"];
+    let roleIdx = 0, charIdx = 0, isDeleting = false;
+    const typedEl = document.getElementById("typed-text");
+
+    function typeEffect() {
+      const current = roles[roleIdx];
+      typedEl.textContent = isDeleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
+      if (!isDeleting && charIdx === current.length + 1) {
+        isDeleting = true; setTimeout(typeEffect, 1500); return;
+      }
+      if (isDeleting && charIdx === 0) {
+        isDeleting = false; roleIdx = (roleIdx + 1) % roles.length;
+      }
+      setTimeout(typeEffect, isDeleting ? 50 : 90);
+    }
+    typeEffect();
+  </script>
+
+</body>
+</html>
