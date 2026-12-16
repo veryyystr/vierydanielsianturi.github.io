@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Viery Daniel Sianturi — Electrical Engineering Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Viery Daniel Sianturi — Electrical Engineering & Control Systems</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
-      --bg-sidebar: #060d18;
+      --bg-sidebar: #050b14;
+      --bg-hero: #071120;
       --accent: #0ea5e9;
+      --accent-cyan: #06b6d4;
+      --accent-amber: #f59e0b;
       --accent-hover: #0284c7;
       --accent-glow: rgba(14, 165, 233, 0.35);
       --navy: #0f172a;
@@ -22,12 +25,21 @@
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-main); background: #fff; overflow-x: hidden; }
 
+    /* Pola Sirkuit PCB Halus */
+    .pcb-pattern {
+      background-image: 
+        radial-gradient(rgba(14, 165, 233, 0.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px, 56px 56px, 56px 56px;
+    }
+
     /* Mobile Toggle Button */
     .mobile-nav-toggle {
       display: none; position: fixed; right: 18px; top: 18px; z-index: 1002;
       width: 44px; height: 44px; border-radius: 12px; border: none;
       background: var(--accent); color: #fff; font-size: 18px; cursor: pointer;
-      box-shadow: 0 4px 15px var(--accent-glow); transition: 0.3s;
+      box-shadow: 0 4px 15px var(--accent-glow);
     }
 
     /* Sidebar Kiri */
@@ -35,14 +47,14 @@
       position: fixed; top: 0; left: 0; bottom: 0; width: 295px;
       background: var(--bg-sidebar); color: #fff; padding: 28px 22px;
       display: flex; flex-direction: column; justify-content: space-between;
-      z-index: 1000; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06);
+      z-index: 1000; overflow-y: auto; border-right: 1px solid rgba(56, 189, 248, 0.12);
       transition: transform 0.35s ease;
     }
     .profile-wrap { text-align: center; }
     .avatar-ring {
-      width: 122px; height: 122px; margin: 4px auto 14px; padding: 4px;
-      border-radius: 50%; background: linear-gradient(135deg, var(--accent), #38bdf8, #1e293b);
-      box-shadow: 0 0 22px rgba(14, 165, 233, 0.25);
+      width: 120px; height: 120px; margin: 4px auto 14px; padding: 4px;
+      border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-cyan), #1e293b);
+      box-shadow: 0 0 24px rgba(14, 165, 233, 0.28);
     }
     .avatar-ring img {
       width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
@@ -50,21 +62,22 @@
     }
     .profile-wrap h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
     .status-badge {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
-      padding: 4px 11px; border-radius: 20px; font-size: 11px; font-weight: 500;
-      background: rgba(14, 165, 233, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25);
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 8px;
+      padding: 4px 12px; border-radius: 20px; font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px; font-weight: 500;
+      background: rgba(14, 165, 233, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.28);
     }
     .status-dot {
       width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
       box-shadow: 0 0 8px #22c55e; animation: pulse 2s infinite;
     }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 
     .social-links { display: flex; justify-content: center; gap: 10px; margin: 18px 0 24px; }
     .social-links a {
-      width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.06);
+      width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,0.05);
       color: #cbd5e1; display: flex; align-items: center; justify-content: center;
-      text-decoration: none; transition: all 0.25s; font-size: 15px; border: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none; transition: all 0.25s; font-size: 15px; border: 1px solid rgba(255,255,255,0.08);
     }
     .social-links a:hover {
       background: var(--accent); color: #fff; transform: translateY(-3px);
@@ -78,39 +91,42 @@
       text-decoration: none; padding: 11px 14px; font-size: 14px; font-weight: 500;
       border-radius: 10px; transition: all 0.25s;
     }
-    .nav-menu a i { font-size: 16px; width: 20px; text-align: center; transition: 0.25s; }
+    .nav-menu a i { font-size: 15px; width: 20px; text-align: center; transition: 0.25s; }
     .nav-menu a:hover { color: #fff; background: rgba(255,255,255,0.05); }
     .nav-menu a.active {
-      color: #fff; background: linear-gradient(90deg, rgba(14,165,233,0.22), rgba(14,165,233,0.05));
+      color: #fff; background: linear-gradient(90deg, rgba(14,165,233,0.22), rgba(14,165,233,0.04));
       border-left: 3px solid var(--accent);
     }
     .nav-menu a.active i, .nav-menu a:hover i { color: #38bdf8; }
 
     .sidebar-footer {
-      text-align: center; font-size: 11.5px; color: #64748b; padding-top: 18px;
+      text-align: center; font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: #64748b; padding-top: 18px;
       border-top: 1px solid rgba(255,255,255,0.06);
     }
 
     /* Konten Utama */
     #main { margin-left: 295px; }
 
-    /* Hero Banner dengan Tombol CTA Modern */
+    /* Hero Banner Bernuansa Teknik Elektro */
     #hero {
       width: 100%; min-height: 100vh; position: relative;
-      background: linear-gradient(135deg, rgba(6, 13, 24, 0.88), rgba(15, 23, 42, 0.78)),
+      background: linear-gradient(135deg, rgba(5, 11, 20, 0.94), rgba(11, 25, 48, 0.88)),
                   url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       display: flex; flex-direction: column; justify-content: center; padding: 60px 64px; color: #fff;
+      overflow: hidden;
     }
     .hero-tag {
-      font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #38bdf8;
-      background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: #38bdf8;
+      background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 6px 14px; border-radius: 6px; width: fit-content; margin-bottom: 18px;
     }
-    #hero h1 { font-size: 52px; font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px; }
-    #hero p.typing-line { font-size: 22px; color: #e2e8f0; margin-bottom: 22px; }
-    #hero span.typed { border-bottom: 3px solid var(--accent); padding-bottom: 3px; font-weight: 600; color: #38bdf8; }
+    #hero h1 { font-size: 50px; font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 12px; }
+    #hero p.typing-line { font-size: 21px; color: #e2e8f0; margin-bottom: 20px; }
+    #hero span.typed { border-bottom: 3px solid var(--accent-cyan); padding-bottom: 3px; font-weight: 600; color: #38bdf8; }
     #hero p.hero-desc {
-      max-width: 620px; font-size: 15.5px; line-height: 1.7; color: #cbd5e1; margin-bottom: 32px;
+      max-width: 640px; font-size: 15.5px; line-height: 1.75; color: #cbd5e1; margin-bottom: 32px;
     }
 
     /* Tombol Utama Hero */
@@ -121,55 +137,63 @@
       cursor: pointer; transition: all 0.25s ease; border: none; font-family: inherit;
     }
     .btn-primary {
-      background: var(--accent); color: #fff; box-shadow: 0 8px 20px var(--accent-glow);
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      color: #fff; box-shadow: 0 8px 22px var(--accent-glow);
     }
     .btn-primary:hover {
-      background: var(--accent-hover); transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(14, 165, 233, 0.45);
+      transform: translateY(-2px); box-shadow: 0 12px 28px rgba(14, 165, 233, 0.5);
     }
     .btn-outline {
-      background: rgba(255,255,255,0.08); color: #fff;
-      border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.06); color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.35); backdrop-filter: blur(6px);
     }
     .btn-outline:hover {
-      background: #fff; color: var(--navy); transform: translateY(-2px);
+      background: rgba(14, 165, 233, 0.16); border-color: #38bdf8; transform: translateY(-2px);
     }
 
-    /* Mini Highlight Bar di Bawah Hero */
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;
-      margin-top: 52px; max-width: 720px;
+    /* Panel Indikator Spesifikasi Teknis di Hero */
+    .hero-specs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px;
+      margin-top: 48px; max-width: 780px;
     }
-    .stat-box {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
-      padding: 16px 18px; border-radius: 12px; backdrop-filter: blur(6px);
+    .spec-box {
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 15px 18px; border-radius: 12px; backdrop-filter: blur(8px);
     }
-    .stat-box h3 { font-size: 22px; font-weight: 700; color: #38bdf8; }
-    .stat-box span { font-size: 12.5px; color: #cbd5e1; }
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #38bdf8;
+      text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;
+    }
+    .spec-box h3 { font-size: 16.5px; font-weight: 700; color: #fff; }
+    .spec-box span.sub-spec { font-size: 12px; color: #94a3b8; }
 
     /* Section Umum */
-    section { padding: 72px 56px; }
+    section { padding: 74px 56px; }
     .section-bg { background: var(--bg-light); }
     .section-title { margin-bottom: 36px; }
     .section-title span.sub {
-      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600;
-      color: var(--accent); text-transform: uppercase; letter-spacing: 1px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px;
     }
     .section-title h2 {
-      font-size: 32px; font-weight: 800; color: var(--navy); margin-top: 4px;
+      font-size: 31px; font-weight: 800; color: var(--navy); margin-top: 4px;
       padding-bottom: 12px; position: relative;
     }
     .section-title h2::after {
       content: ''; position: absolute; left: 0; bottom: 0;
-      width: 54px; height: 4px; border-radius: 2px; background: var(--accent);
+      width: 56px; height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 24px; }
 
-    /* Skill Pills dengan Ikon */
-    .skill-group { margin-bottom: 18px; }
-    .skill-group h4 { font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px; font-weight: 600; }
+    /* Skill Badges */
+    .skill-group { margin-bottom: 20px; }
+    .skill-group h4 {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted);
+      margin-bottom: 10px; font-weight: 600; letter-spacing: 0.4px;
+    }
     .skill-badge {
       display: inline-flex; align-items: center; gap: 7px; background: #fff; color: var(--navy);
       padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
@@ -181,7 +205,7 @@
 
     /* Resume Timeline */
     .resume-item {
-      padding: 0 0 24px 22px; border-left: 2px solid #cbd5e1; position: relative;
+      padding: 0 0 26px 22px; border-left: 2px solid #cbd5e1; position: relative;
     }
     .resume-item:last-child { padding-bottom: 0; }
     .resume-item::before {
@@ -191,10 +215,11 @@
     }
     .resume-item h4 { font-size: 16.5px; font-weight: 700; color: var(--navy); }
     .resume-item h5 {
-      display: inline-block; background: #e0f2fe; color: #0369a1; padding: 3px 10px;
-      border-radius: 6px; font-size: 12px; font-weight: 600; margin: 6px 0 8px;
+      display: inline-block; font-family: 'JetBrains Mono', monospace;
+      background: #e0f2fe; color: #0369a1; padding: 3px 10px;
+      border-radius: 6px; font-size: 11.5px; font-weight: 600; margin: 6px 0 8px;
     }
-    .resume-item p, .resume-item li { font-size: 14px; line-height: 1.65; color: var(--text-main); }
+    .resume-item p, .resume-item li { font-size: 14px; line-height: 1.68; color: var(--text-main); }
     .resume-item ul { padding-left: 18px; }
 
     /* Filter Buttons Portfolio */
@@ -219,7 +244,7 @@
     }
     .card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-      background: linear-gradient(90deg, var(--accent), #38bdf8); opacity: 0; transition: 0.3s;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cyan)); opacity: 0; transition: 0.3s;
     }
     .card:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09); border-color: #bae6fd; }
     .card:hover::before { opacity: 1; }
@@ -233,8 +258,8 @@
       font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
       padding: 4px 10px; border-radius: 6px; background: #f1f5f9; color: #475569;
     }
-    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy); line-height: 1.35; }
-    .card p { font-size: 14px; line-height: 1.65; color: var(--text-muted); margin-bottom: 20px; }
+    .card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--navy); line-height: 1.38; }
+    .card p { font-size: 14px; line-height: 1.68; color: var(--text-muted); margin-bottom: 20px; }
 
     .card-btn {
       align-self: flex-start; background: transparent; border: none; color: var(--accent);
@@ -243,16 +268,29 @@
     }
     .card-btn:hover { color: var(--accent-hover); gap: 10px; }
 
+    /* Banner Studi Kasus dengan Animasi Gelombang Sinyal */
+    .telemetry-card {
+      background: linear-gradient(135deg, #071120, #0f213d); color: #fff;
+      padding: 32px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.25);
+      position: relative; overflow: hidden;
+    }
+    .telemetry-card h3 { font-size: 21px; color: #fff; margin: 12px 0; }
+    .telemetry-card p { color: #cbd5e1; font-size: 14.5px; line-height: 1.75; max-width: 760px; margin-bottom: 20px; }
+    .signal-bar {
+      display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: #38bdf8;
+    }
+
     /* Modal Pop-up Detail */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(6, 13, 24, 0.72); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; background: rgba(5, 11, 20, 0.76); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
     }
     .modal-overlay.open { display: flex; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal-box {
-      background: #fff; max-width: 580px; width: 100%; border-radius: 16px; padding: 32px;
-      position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+      background: #fff; max-width: 600px; width: 100%; border-radius: 16px; padding: 32px;
+      position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.3); border-top: 5px solid var(--accent);
     }
     .modal-close {
       position: absolute; top: 18px; right: 18px; width: 34px; height: 34px;
@@ -262,9 +300,9 @@
     .modal-close:hover { background: #e2e8f0; }
     .modal-box h3 { font-size: 22px; color: var(--navy); margin: 10px 0 12px; }
     .modal-box p { font-size: 14.5px; line-height: 1.7; color: var(--text-main); margin-bottom: 16px; }
-    .modal-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .modal-tech { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
-    /* Contact Cards & Copy Button */
+    /* Contact Cards */
     .contact-card {
       background: #fff; padding: 24px; border-radius: 14px; border: 1px solid var(--card-border);
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -278,7 +316,7 @@
     }
     .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* Back to Top Button */
+    /* Back to Top */
     #backToTop {
       position: fixed; right: 24px; bottom: 24px; width: 44px; height: 44px;
       border-radius: 12px; background: var(--accent); color: #fff; border: none;
@@ -311,36 +349,36 @@
     <div>
       <div class="profile-wrap">
         <div class="avatar-ring">
-          <!-- Pastikan file foto.jpg sudah di-upload ke repositori GitHub Anda -->
+          <!-- Unggah foto profil Anda ke repositori dengan nama foto.jpg -->
           <img src="foto.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Viery+Sianturi&background=0ea5e9&color=fff&size=200'" alt="Viery Daniel Sianturi">
         </div>
         <h1>Viery Daniel Sianturi</h1>
         <div class="status-badge">
-          <span class="status-dot"></span> Electrical Engineering • IT Del
+          <span class="status-dot"></span> B.Eng. Candidate • IT Del
         </div>
 
         <div class="social-links">
           <a href="https://github.com/veryyystr" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
           <a href="https://www.linkedin.com/in/vieryy" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#portfolio" title="Proyek"><i class="fas fa-microchip"></i></a>
+          <a href="#portfolio" title="Rekayasa & Proyek"><i class="fas fa-microchip"></i></a>
           <a href="#contact" title="Kontak"><i class="fas fa-envelope"></i></a>
         </div>
       </div>
 
       <nav class="nav-menu">
         <ul>
-          <li><a href="#hero" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
-          <li><a href="#about" class="nav-link"><i class="fas fa-user"></i> About & Skills</a></li>
-          <li><a href="#resume" class="nav-link"><i class="fas fa-file-alt"></i> Resume</a></li>
-          <li><a href="#portfolio" class="nav-link"><i class="fas fa-layer-group"></i> Portfolio</a></li>
-          <li><a href="#blog" class="nav-link"><i class="fas fa-book-open"></i> Catatan Teknis</a></li>
+          <li><a href="#hero" class="nav-link active"><i class="fas fa-terminal"></i> Home</a></li>
+          <li><a href="#about" class="nav-link"><i class="fas fa-user-cog"></i> About & Tech Stack</a></li>
+          <li><a href="#resume" class="nav-link"><i class="fas fa-file-alt"></i> Experience & Resume</a></li>
+          <li><a href="#portfolio" class="nav-link"><i class="fas fa-microchip"></i> Engineering Projects</a></li>
+          <li><a href="#blog" class="nav-link"><i class="fas fa-wave-square"></i> Technical Notes</a></li>
           <li><a href="#contact" class="nav-link"><i class="fas fa-paper-plane"></i> Contact</a></li>
         </ul>
       </nav>
     </div>
 
     <div class="sidebar-footer">
-      &copy; 2026 Viery Daniel Sianturi<br>Control Systems • IT Del
+      SYS.STATUS: ONLINE // 2026<br>Viery Daniel Sianturi
     </div>
   </header>
 
@@ -348,31 +386,34 @@
   <main id="main">
 
     <!-- Hero Section -->
-    <section id="hero">
-      <div class="hero-tag">&lt;Electrical_Engineering /&gt; • Control Systems</div>
+    <section id="hero" class="pcb-pattern">
+      <div class="hero-tag"><i class="fas fa-bolt"></i> ELECTRICAL ENGINEERING // CONTROL SYSTEMS</div>
       <h1>Viery Daniel Sianturi</h1>
-      <p class="typing-line">I'm <span class="typed" id="typed-text">Control Systems Engineer</span></p>
+      <p class="typing-line">Focusing on <span class="typed" id="typed-text">Industrial Control & DCS</span></p>
       <p class="hero-desc">
-        Mahasiswa S1 Teknik Elektro di <strong>Institut Teknologi Del</strong> yang berfokus pada perancangan sistem tertanam (<em>embedded systems</em>), otomasi industri berbasis <strong>DCS</strong>, serta pemantauan perangkat keras berbasis IoT.
+        Mahasiswa S1 Teknik Elektro di <strong>Institut Teknologi Del</strong> (Peminatan <strong>Sistem Kendali</strong>) yang berfokus pada perancangan arsitektur otomasi industri berbasis <em>Distributed Control System</em> (DCS), sistem tertanam (<em>embedded systems</em>), serta integrasi sensor dan telemetri berbasis IoT.
       </p>
 
       <div class="hero-buttons">
-        <a href="#portfolio" class="btn btn-primary"><i class="fas fa-microchip"></i> Lihat Portofolio Proyek</a>
-        <a href="#resume" class="btn btn-outline"><i class="fas fa-file-alt"></i> Eksplorasi Resume</a>
+        <a href="#portfolio" class="btn btn-primary"><i class="fas fa-microchip"></i> Eksplorasi Proyek</a>
+        <a href="#resume" class="btn btn-outline"><i class="fas fa-file-alt"></i> Rekam Jejak & CV</a>
       </div>
 
-      <div class="hero-stats">
-        <div class="stat-box">
-          <h3>6+ Proyek</h3>
-          <span>Embedded, IoT, DCS & SQL</span>
+      <div class="hero-specs">
+        <div class="spec-box">
+          <span class="spec-label">CORE SPECIALIZATION</span>
+          <h3>Control Systems</h3>
+          <span class="sub-spec">DCS, Interlock & Otomasi</span>
         </div>
-        <div class="stat-box">
+        <div class="spec-box">
+          <span class="spec-label">FIELD EXPERIENCE</span>
           <h3>PT Pindo Deli</h3>
-          <span>Pengalaman Magang Industri</span>
+          <span class="sub-spec">Magang Industri & Proses</span>
         </div>
-        <div class="stat-box">
-          <h3>2 Lab</h3>
-          <span>Asisten Praktikum IT Del</span>
+        <div class="spec-box">
+          <span class="spec-label">LAB MENTORSHIP</span>
+          <h3>2 Laboratorium</h3>
+          <span class="sub-spec">Rangkaian Elektrik & Fisika</span>
         </div>
       </div>
     </section>
@@ -380,19 +421,22 @@
     <!-- About & Skills -->
     <section id="about">
       <div class="section-title">
-        <span class="sub">01 // PROFIL & KEAHLIAN</span>
+        <span class="sub">01 // PROFIL REKAYASA & KOMPETENSI</span>
         <h2>About & Tech Stack</h2>
       </div>
 
       <div class="grid-2">
         <div>
-          <p style="font-size:15px; line-height:1.75; margin-bottom:20px;">
-            Saya adalah mahasiswa S1 Teknik Elektro angkatan 2024 di <strong>Institut Teknologi Del</strong> dengan peminatan <strong>Sistem Kendali</strong>. Saya memiliki ketertarikan kuat dalam menjembatani perangkat keras (sensor & aktuator) dengan logika kontrol industri maupun antarmuka pemantauan berbasis web.
+          <p style="font-size:15px; line-height:1.78; margin-bottom:16px;">
+            Sebagai mahasiswa S1 Teknik Elektro angkatan 2024 di <strong>Institut Teknologi Del</strong> dengan konsentrasi <strong>Sistem Kendali</strong>, saya memiliki minat mendalam pada bagaimana sinyal fisik dari sensor di lapangan diolah menjadi keputusan kendali yang presisi, andal, dan aman.
+          </p>
+          <p style="font-size:15px; line-height:1.78; margin-bottom:22px;">
+            Pengalaman lapangan melalui program magang industri serta peran sebagai asisten laboratorium membentuk pola kerja saya yang sistematis—mulai dari analisis rangkaian, simulasi perangkat lunak, pemrograman mikrokontroler, hingga pengujian kinerja sistem secara langsung.
           </p>
           <div style="background:#f8fafc; padding:20px; border-radius:12px; border:1px solid #e2e8f0;">
             <ul style="list-style:none; line-height:2.1; font-size:14.5px;">
-              <li><i class="fas fa-university" style="color:var(--accent); width:22px;"></i> <strong>Institusi:</strong> Institut Teknologi Del</li>
-              <li><i class="fas fa-sliders-h" style="color:var(--accent); width:22px;"></i> <strong>Peminatan:</strong> Sistem Kendali (<em>Control Systems</em>)</li>
+              <li><i class="fas fa-university" style="color:var(--accent); width:22px;"></i> <strong>Afiliasi:</strong> Institut Teknologi Del (S1 Teknik Elektro)</li>
+              <li><i class="fas fa-sliders-h" style="color:var(--accent); width:22px;"></i> <strong>Peminatan:</strong> Sistem Kendali & Otomasi</li>
               <li><i class="fab fa-github" style="color:var(--accent); width:22px;"></i> <strong>GitHub:</strong> <a href="https://github.com/veryyystr" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">github.com/veryyystr</a></li>
               <li><i class="fab fa-linkedin" style="color:var(--accent); width:22px;"></i> <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/vieryy" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">linkedin.com/in/vieryy</a></li>
             </ul>
@@ -401,24 +445,25 @@
 
         <div>
           <div class="skill-group">
-            <h4>MIKROKONTROLER & KENDALI INDUSTRI</h4>
+            <h4>CONTROL SYSTEMS & EMBEDDED HARDWARE</h4>
+            <span class="skill-badge"><i class="fas fa-industry"></i> Distributed Control System (DCS)</span>
             <span class="skill-badge"><i class="fas fa-microchip"></i> ESP32</span>
             <span class="skill-badge"><i class="fas fa-memory"></i> Arduino</span>
-            <span class="skill-badge"><i class="fas fa-industry"></i> Distributed Control System (DCS)</span>
+            <span class="skill-badge"><i class="fas fa-broadcast-tower"></i> Sensor & Aktuator Industri</span>
           </div>
 
           <div class="skill-group">
-            <h4>SIMULASI RANGKAIAN & SOFTWARE</h4>
-            <span class="skill-badge"><i class="fas fa-project-diagram"></i> Proteus</span>
-            <span class="skill-badge"><i class="fas fa-wave-square"></i> Multisim</span>
+            <h4>CIRCUIT SIMULATION & ENGINEERING TOOLS</h4>
+            <span class="skill-badge"><i class="fas fa-project-diagram"></i> Proteus Design Suite</span>
+            <span class="skill-badge"><i class="fas fa-wave-square"></i> NI Multisim</span>
             <span class="skill-badge"><i class="fas fa-code"></i> Arduino IDE</span>
-            <span class="skill-badge"><i class="fas fa-laptop-code"></i> VS Code</span>
+            <span class="skill-badge"><i class="fas fa-laptop-code"></i> Visual Studio Code</span>
           </div>
 
           <div class="skill-group">
-            <h4>PEMROGRAMAN & BASIS DATA</h4>
+            <h4>PROGRAMMING & DATA MANAGEMENT</h4>
             <span class="skill-badge"><i class="fab fa-python"></i> Python</span>
-            <span class="skill-badge"><i class="fas fa-terminal"></i> C / C++</span>
+            <span class="skill-badge"><i class="fas fa-terminal"></i> Embedded C / C++</span>
             <span class="skill-badge"><i class="fas fa-database"></i> SQL</span>
           </div>
         </div>
@@ -428,57 +473,58 @@
     <!-- Resume -->
     <section id="resume" class="section-bg">
       <div class="section-title">
-        <span class="sub">02 // REKAM JEJAK</span>
-        <h2>Resume & Pengalaman</h2>
+        <span class="sub">02 // REKAM JEJAK AKADEMIK & INDUSTRI</span>
+        <h2>Experience & Resume</h2>
       </div>
 
       <div class="grid-2">
         <div>
-          <h3 style="margin-bottom:20px; color:var(--navy); font-size:19px;"><i class="fas fa-briefcase" style="color:var(--accent); margin-right:8px;"></i> Pendidikan & Pengalaman</h3>
+          <h3 style="margin-bottom:20px; color:var(--navy); font-size:18.5px;"><i class="fas fa-industry" style="color:var(--accent); margin-right:8px;"></i> Pendidikan & Pengalaman Teknis</h3>
           <div class="resume-item">
-            <h4>S1 Teknik Elektro — Sistem Kendali</h4>
+            <h4>S1 Teknik Elektro — Peminatan Sistem Kendali</h4>
             <h5>2024 – Sekarang</h5>
             <p><strong>Institut Teknologi Del</strong></p>
+            <p>Mendalami analisis sistem dinamis, instrumentasi industri, perancangan sistem tertanam, serta rekayasa kendali otomatis.</p>
           </div>
           <div class="resume-item">
             <h4>Peserta Magang Mandiri</h4>
-            <h5>Pengalaman Industri</h5>
+            <h5>Pengalaman Lapangan Industri</h5>
             <p><strong>PT Pindo Deli</strong></p>
-            <p>Terlibat langsung dalam pengamatan sistem operasional pabrik, instrumentasi lapangan, serta proses kendali industri.</p>
+            <p>Mengobservasi dan mempelajari alur operasional proses manufaktur, sistem instrumentasi lapangan, serta penerapan kendali proses pada lingkungan industri berskala besar.</p>
           </div>
           <div class="resume-item">
             <h4>Asisten Praktikum Rangkaian Elektrik</h4>
             <h5>Asisten Laboratorium</h5>
             <p><strong>Institut Teknologi Del</strong></p>
-            <p>Membimbing mahasiswa dalam analisis rangkaian listrik dan pengoperasian instrumen ukur laboratorium.</p>
+            <p>Membimbing mahasiswa dalam analisis rangkaian arus searah maupun bolak-balik serta mengarahkan penggunaan instrumen pengukuran laboratorium (osiloskop, multimeter, dan catu daya).</p>
           </div>
           <div class="resume-item">
             <h4>Asisten Praktikum Fisika Dasar 1</h4>
             <h5>Asisten Laboratorium</h5>
             <p><strong>Institut Teknologi Del</strong></p>
-            <p>Mendampingi pelaksanaan praktikum laboratorium dan mengevaluasi laporan hasil percobaan mahasiswa.</p>
+            <p>Mendampingi pelaksanaan eksperimen laboratorium dasar dan mengevaluasi akurasi analisis data laporan praktikum mahasiswa.</p>
           </div>
         </div>
 
         <div>
-          <h3 style="margin-bottom:20px; color:var(--navy); font-size:19px;"><i class="fas fa-award" style="color:var(--accent); margin-right:8px;"></i> Organisasi, Lomba & Sertifikasi</h3>
+          <h3 style="margin-bottom:20px; color:var(--navy); font-size:18.5px;"><i class="fas fa-award" style="color:var(--accent); margin-right:8px;"></i> Kompetisi, Sertifikasi & Kepemimpinan</h3>
           <div class="resume-item">
-            <h4>Kompetisi & Pelatihan Teknis</h4>
-            <h5>2026</h5>
+            <h4>Inovasi, Kompetisi & Pelatihan Otomasi</h4>
+            <h5>2026 & Prestasi Akademik</h5>
             <ul>
-              <li>Peserta Lomba <strong>ANGEL Hackathon Innovation 2026</strong></li>
-              <li>Partisipan Webinar Automation — <strong>UiPath x IOH</strong></li>
-              <li>Peserta Olimpiade Sains Nasional Kabupaten (OSN-K) Biologi</li>
+              <li>Peserta Kompetisi <strong>ANGEL Hackathon Innovation 2026</strong> — Pengembangan solusi teknologi inovatif berbasis tim.</li>
+              <li>Partisipan Webinar Otomasi — <strong>UiPath x IOH</strong> (<em>Robotic Process & Industrial Automation</em>).</li>
+              <li>Peserta <strong>Olimpiade Sains Nasional Kabupaten (OSN-K)</strong> Bidang Biologi.</li>
             </ul>
           </div>
           <div class="resume-item">
-            <h4>Organisasi & Kepemimpinan</h4>
+            <h4>Organisasi & Rekam Jejak Kepemimpinan</h4>
             <h5>2024 – Sekarang</h5>
             <ul>
-              <li>Anggota Himpunan Mahasiswa Teknik Elektro — IT Del</li>
-              <li>Anggota BEM Divisi Sarana dan Prasarana — IT Del</li>
-              <li>Ketua & Sekretaris Paskibraka — SMAN 5 Tualang</li>
-              <li>Danton LKBB — SMAN Plus Riau & Anggota OSIS SMAN 5 Tualang</li>
+              <li><strong>Anggota Himpunan Mahasiswa Teknik Elektro</strong> — Institut Teknologi Del.</li>
+              <li><strong>Anggota BEM Divisi Sarana dan Prasarana</strong> — Institut Teknologi Del (Pengelolaan infrastruktur dan dukungan logistik kegiatan kampus).</li>
+              <li><strong>Ketua & Sekretaris Paskibraka</strong> — SMAN 5 Tualang.</li>
+              <li><strong>Danton LKBB</strong> SMAN Plus Riau & <strong>Anggota OSIS</strong> SMAN 5 Tualang.</li>
             </ul>
           </div>
         </div>
@@ -488,16 +534,16 @@
     <!-- Portfolio dengan Filter Interaktif -->
     <section id="portfolio">
       <div class="section-title">
-        <span class="sub">03 // KARYA & REKAYASA</span>
-        <h2>Portfolio Proyek</h2>
+        <span class="sub">03 // REKAYASA & PURWARUPA SISTEM</span>
+        <h2>Engineering Projects</h2>
       </div>
 
       <!-- Tombol Filter -->
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">Semua Proyek (6)</button>
         <button class="filter-btn" data-filter="control">Kendali & DCS</button>
-        <button class="filter-btn" data-filter="iot">IoT & Web</button>
-        <button class="filter-btn" data-filter="embedded">Mikrokontroler & Data</button>
+        <button class="filter-btn" data-filter="iot">IoT & Telemetri Web</button>
+        <button class="filter-btn" data-filter="embedded">Otomasi & Basis Data</button>
       </div>
 
       <div class="grid-3">
@@ -506,12 +552,12 @@
           <div>
             <div class="card-top">
               <div class="card-icon"><i class="fas fa-industry"></i></div>
-              <span class="card-tag">DCS • Control</span>
+              <span class="card-tag">DCS • Process Control</span>
             </div>
-            <h3>Logika Kontrol Dua Tangki Berbasis DCS</h3>
-            <p>Simulasi pengendalian level air pada dua tangki menggunakan <em>Distributed Control System</em> (DCS) untuk mengatur pompa dan katup secara otomatis.</p>
+            <h3>Sistem Kendali Level Dua Tangki Berbasis DCS</h3>
+            <p>Perancangan logika kontrol otomatis berbasis <em>Distributed Control System</em> (DCS) untuk mengatur koordinasi pompa pengisi dan katup kontrol pada sistem tangki berjenjang.</p>
           </div>
-          <button class="card-btn" onclick="openModal('dcs')">Detail Sistem <i class="fas fa-arrow-right"></i></button>
+          <button class="card-btn" onclick="openModal('dcs')">Lihat Arsitektur Sistem <i class="fas fa-arrow-right"></i></button>
         </div>
 
         <!-- Proyek 2 -->
@@ -519,12 +565,12 @@
           <div>
             <div class="card-top">
               <div class="card-icon"><i class="fas fa-water"></i></div>
-              <span class="card-tag">IoT • Web</span>
+              <span class="card-tag">IoT • Web Telemetry</span>
             </div>
-            <h3>Pengukur pH dan Suhu Air Berbasis Website</h3>
-            <p>Sistem pemantauan kualitas air berbasis sensor yang mendeteksi tingkat pH dan suhu secara <em>real-time</em> melalui antarmuka website.</p>
+            <h3>Sistem Pemantauan Kualitas Air (pH & Suhu) Berbasis Web</h3>
+            <p>Integrasi sensor elektrokimia pH dan sensor termal dengan mikrokontroler untuk akuisisi data kualitas air secara <em>real-time</em> yang dipublikasikan ke antarmuka web.</p>
           </div>
-          <button class="card-btn" onclick="openModal('ph')">Detail Sistem <i class="fas fa-arrow-right"></i></button>
+          <button class="card-btn" onclick="openModal('ph')">Lihat Arsitektur Sistem <i class="fas fa-arrow-right"></i></button>
         </div>
 
         <!-- Proyek 3 -->
@@ -532,12 +578,12 @@
           <div>
             <div class="card-top">
               <div class="card-icon"><i class="fas fa-clock"></i></div>
-              <span class="card-tag">Embedded • RTC</span>
+              <span class="card-tag">Embedded • Actuation</span>
             </div>
-            <h3>Pemberi Makan Ikan Hias Otomatis</h3>
-            <p>Alat pemberi pakan ikan hias otomatis berbasis penjadwalan waktu untuk menjaga keteraturan pemberian pakan tanpa intervensi manual.</p>
+            <h3>Sistem Otomasi Pakan Akuakultur Terjadwal</h3>
+            <p>Purwarupa aktuator mekanik berbasis pewaktuan presisi (<em>real-time scheduling</em>) untuk mengotomatisasi distribusi pakan ikan hias secara berkala dan konsisten.</p>
           </div>
-          <button class="card-btn" onclick="openModal('ikan')">Detail Sistem <i class="fas fa-arrow-right"></i></button>
+          <button class="card-btn" onclick="openModal('ikan')">Lihat Arsitektur Sistem <i class="fas fa-arrow-right"></i></button>
         </div>
 
         <!-- Proyek 4 -->
@@ -545,12 +591,12 @@
           <div>
             <div class="card-top">
               <div class="card-icon"><i class="fas fa-faucet"></i></div>
-              <span class="card-tag">Sensor • Otomasi</span>
+              <span class="card-tag">Sensor • Contactless</span>
             </div>
-            <h3>Dispenser Air Otomatis Berbasis Sensor</h3>
-            <p>Perangkat elektronika yang mengalirkan air secara otomatis menggunakan sensor pendeteksi wadah guna meningkatkan efisiensi penggunaan.</p>
+            <h3>Dispenser Air Otomatis Berbasis Deteksi Objek</h3>
+            <p>Rangkaian kendali aliran fluida nirsentuh (<em>contactless</em>) yang memanfaatkan sensor deteksi jarak untuk memicu katup aliran air secara responsif dan hemat energi.</p>
           </div>
-          <button class="card-btn" onclick="openModal('dispenser')">Detail Sistem <i class="fas fa-arrow-right"></i></button>
+          <button class="card-btn" onclick="openModal('dispenser')">Lihat Arsitektur Sistem <i class="fas fa-arrow-right"></i></button>
         </div>
 
         <!-- Proyek 5 -->
@@ -558,12 +604,12 @@
           <div>
             <div class="card-top">
               <div class="card-icon"><i class="fas fa-thermometer-half"></i></div>
-              <span class="card-tag">Sensor • Real-Time</span>
+              <span class="card-tag">Instrumentation • Thermal</span>
             </div>
-            <h3>Prototype Pengukur Suhu Ruangan</h3>
-            <p>Perangkat pemantau kondisi termal ruangan berbasis sensor mikrokontroler dengan pembacaan data suhu secara <em>real-time</em>.</p>
+            <h3>Purwarupa Pemantau Termal Ruangan Real-Time</h3>
+            <p>Perangkat instrumentasi digital berbasis sensor suhu untuk memantau fluktuasi kondisi termal lingkungan secara kontinu dengan pembacaan langsung.</p>
           </div>
-          <button class="card-btn" onclick="openModal('suhu')">Detail Sistem <i class="fas fa-arrow-right"></i></button>
+          <button class="card-btn" onclick="openModal('suhu')">Lihat Arsitektur Sistem <i class="fas fa-arrow-right"></i></button>
         </div>
 
         <!-- Proyek 6 -->
@@ -571,12 +617,12 @@
           <div>
             <div class="card-top">
               <div class="card-icon"><i class="fas fa-database"></i></div>
-              <span class="card-tag">Database • SQL</span>
+              <span class="card-tag">SQL • Data Engineering</span>
             </div>
-            <h3>Penyusunan & Pengelolaan Data Berbasis SQL</h3>
-            <p>Perancangan skema tabel relasional, penyimpanan, serta kueri pengolahan data menggunakan SQL agar terstruktur dan mudah diakses.</p>
+            <h3>Perancangan Skema & Pengelolaan Data Berbasis SQL</h3>
+            <p>Pemodelan basis data relasional yang terstruktur untuk mendukung penyimpanan, pengindeksan, serta kueri pengambilan data yang efisien dan akurat.</p>
           </div>
-          <button class="card-btn" onclick="openModal('sql')">Detail Sistem <i class="fas fa-arrow-right"></i></button>
+          <button class="card-btn" onclick="openModal('sql')">Lihat Arsitektur Sistem <i class="fas fa-arrow-right"></i></button>
         </div>
       </div>
     </section>
@@ -584,26 +630,27 @@
     <!-- Catatan Teknis / Blog -->
     <section id="blog" class="section-bg">
       <div class="section-title">
-        <span class="sub">04 // ARTIKEL & STUDI KASUS</span>
-        <h2>Catatan Teknis</h2>
+        <span class="sub">04 // CATATAN REKAYASA & STUDI KASUS</span>
+        <h2>Technical Notes</h2>
       </div>
-      <div class="card">
-        <div>
-          <div class="card-top">
-            <span class="card-tag" style="background:#e0f2fe; color:#0369a1;">Sistem Kendali & Otomasi Industri</span>
-            <span style="font-size:12.5px; color:var(--text-muted);">Studi Kasus Teknik</span>
-          </div>
-          <h3>Logika Interlock & Pengendalian Level Dua Tangki Berbasis DCS</h3>
-          <p>Dalam proses industri berjenjang, menjaga kestabilan level cairan antar tangki membutuhkan logika <em>interlock</em> antara sensor batas bawah (Low Level), batas atas (High Level), pompa pengisi, dan katup kontrol (<em>control valve</em>) pada arsitektur DCS untuk mencegah <em>overflow</em> sekaligus menjaga kontinuitas aliran proses.</p>
+      <div class="telemetry-card pcb-pattern">
+        <div class="signal-bar">
+          <i class="fas fa-wave-square"></i> CASE STUDY // INDUSTRIAL AUTOMATION & CONTROL LOGIC
         </div>
-        <button class="card-btn" onclick="openModal('dcs')">Baca Ringkasan Teknis <i class="fas fa-arrow-right"></i></button>
+        <h3>Perancangan Logika Interlock dan Kestabilan Level pada Sistem Dua Tangki Berbasis DCS</h3>
+        <p>
+          Dalam pengendalian proses industri, koordinasi pengisian cairan antar tangki menuntut keandalan logika <em>interlock</em> agar sistem terhindar dari risiko <em>overflow</em> maupun kekosongan aliran (<em>dry-run</em> pada pompa). Studi kasus ini membahas pemetaan sinyal sensor batas bawah dan batas atas ke dalam logika aktuasi katup kontrol pada arsitektur DCS.
+        </p>
+        <button class="btn btn-primary" onclick="openModal('dcs')" style="padding: 10px 20px; font-size: 13.5px;">
+          <i class="fas fa-book-open"></i> Baca Detail Studi Kasus
+        </button>
       </div>
     </section>
 
     <!-- Contact -->
     <section id="contact">
       <div class="section-title">
-        <span class="sub">05 // TERHUBUNG</span>
+        <span class="sub">05 // KOLABORASI & JARINGAN PROFESIONAL</span>
         <h2>Contact</h2>
       </div>
 
@@ -613,7 +660,7 @@
             <div class="card-icon"><i class="fab fa-linkedin-in"></i></div>
             <div>
               <h4 style="color:var(--navy); font-size:16px;">LinkedIn</h4>
-              <a href="https://www.linkedin.com/in/vieryy" target="_blank" style="font-size:13.5px; color:var(--accent); text-decoration:none;">linkedin.com/in/vieryy</a>
+              <a href="https://www.linkedin.com/in/vieryy" target="_blank" style="font-size:13.5px; color:var(--accent); text-decoration:none; font-weight:500;">linkedin.com/in/vieryy</a>
             </div>
           </div>
           <button class="copy-btn" onclick="copyText('https://www.linkedin.com/in/vieryy', this)"><i class="fas fa-copy"></i> Salin</button>
@@ -624,7 +671,7 @@
             <div class="card-icon"><i class="fab fa-github"></i></div>
             <div>
               <h4 style="color:var(--navy); font-size:16px;">GitHub</h4>
-              <a href="https://github.com/veryyystr" target="_blank" style="font-size:13.5px; color:var(--accent); text-decoration:none;">github.com/veryyystr</a>
+              <a href="https://github.com/veryyystr" target="_blank" style="font-size:13.5px; color:var(--accent); text-decoration:none; font-weight:500;">github.com/veryyystr</a>
             </div>
           </div>
           <button class="copy-btn" onclick="copyText('https://github.com/veryyystr', this)"><i class="fas fa-copy"></i> Salin</button>
@@ -641,9 +688,9 @@
       <span class="card-tag" id="modalTag">Kategori</span>
       <h3 id="modalTitle">Judul Proyek</h3>
       <p id="modalDesc">Deskripsi lengkap proyek.</p>
-      <div style="background:#f8fafc; padding:14px 16px; border-radius:10px; border:1px solid #e2e8f0;">
-        <strong style="font-size:13px; color:var(--navy);">Fokus & Implementasi Teknis:</strong>
-        <p id="modalDetail" style="font-size:13.5px; margin:6px 0 0; color:var(--text-main);"></p>
+      <div style="background:#f8fafc; padding:16px 18px; border-radius:10px; border:1px solid #e2e8f0;">
+        <strong style="font-size:13px; color:var(--navy);"><i class="fas fa-cogs" style="color:var(--accent); margin-right:6px;"></i>Arsitektur & Implementasi Rekayasa:</strong>
+        <p id="modalDetail" style="font-size:13.8px; margin:8px 0 0; color:var(--text-main);"></p>
       </div>
       <div class="modal-tech" id="modalTech"></div>
     </div>
@@ -655,8 +702,13 @@
   </button>
 
   <script>
-    // 1. Efek Ketik Otomatis
-    const roles = ["Control Systems Engineer", "Embedded Systems Enthusiast", "IoT & DCS Developer", "Electrical Engineering Student"];
+    // 1. Efek Ketik Otomatis Bernuansa Teknik Elektro
+    const roles = [
+      "Industrial Control & DCS",
+      "Embedded Systems & IoT",
+      "Instrumentation & Automation",
+      "Electrical Engineering @ IT Del"
+    ];
     let roleIdx = 0, charIdx = 0, isDeleting = false;
     const typedEl = document.getElementById("typed-text");
 
@@ -664,12 +716,12 @@
       const current = roles[roleIdx];
       typedEl.textContent = isDeleting ? current.substring(0, charIdx--) : current.substring(0, charIdx++);
       if (!isDeleting && charIdx === current.length + 1) {
-        isDeleting = true; setTimeout(typeEffect, 1500); return;
+        isDeleting = true; setTimeout(typeEffect, 1600); return;
       }
       if (isDeleting && charIdx === 0) {
         isDeleting = false; roleIdx = (roleIdx + 1) % roles.length;
       }
-      setTimeout(typeEffect, isDeleting ? 45 : 85);
+      setTimeout(typeEffect, isDeleting ? 42 : 80);
     }
     typeEffect();
 
@@ -696,46 +748,46 @@
     // 3. Data & Fungsi Modal Detail Proyek
     const projectData = {
       dcs: {
-        tag: "DCS • Industrial Control",
-        title: "Logika Kontrol Dua Tangki Berbasis DCS",
-        desc: "Simulasi sistem pengendalian ketinggian air pada dua tangki berjenjang menggunakan arsitektur Distributed Control System (DCS).",
-        detail: "Mengimplementasikan pembacaan sensor batas bawah (Low Level) dan batas atas (High Level) untuk mengendalikan aktuasi pompa dan control valve secara otomatis dengan sistem interlock pencegah overflow.",
-        tech: ["DCS", "Control Logic", "Interlock System", "Level Control"]
+        tag: "DCS • Industrial Process Control",
+        title: "Sistem Kendali Level Dua Tangki Berbasis DCS",
+        desc: "Simulasi rekayasa pengendalian level cairan pada dua tangki proses berjenjang menggunakan arsitektur Distributed Control System (DCS).",
+        detail: "Mengintegrasikan pembacaan sinyal sensor batas bawah (Low Level) dan batas atas (High Level) pada setiap tangki untuk mengatur status pompa pengisi serta bukaan control valve secara otomatis, dilengkapi proteksi interlock untuk mencegah luapan (overflow).",
+        tech: ["DCS Architecture", "Level Control", "Interlock Logic", "Process Automation"]
       },
       ph: {
-        tag: "IoT • Web Monitoring",
-        title: "Sistem Pemantauan pH dan Suhu Air Berbasis Website",
-        desc: "Sistem akuisisi data kualitas air secara real-time yang membaca sensor pH dan sensor suhu serta menampilkannya melalui antarmuka web.",
-        detail: "Integrasi pembacaan analog/digital sensor air pada mikrokontroler yang dikirimkan ke dashboard website sehingga parameter kualitas air dapat dipantau dari jarak jauh.",
-        tech: ["ESP32 / Arduino", "Sensor pH", "Sensor Suhu", "Web Interface"]
+        tag: "IoT • Web Telemetry System",
+        title: "Sistem Pemantauan Kualitas Air (pH & Suhu) Berbasis Web",
+        desc: "Sistem akuisisi data parameter kualitas air secara real-time menggunakan sensor pH dan sensor suhu yang terhubung ke antarmuka pemantauan berbasis web.",
+        detail: "Melakukan pembacaan sinyal analog/digital dari probe sensor air pada mikrokontroler, mengonversi nilai tegangan menjadi satuan ukur terkalibrasi, dan menampilkannya secara langsung agar perubahan kualitas air dapat diawasi dari jarak jauh.",
+        tech: ["ESP32 / Arduino", "pH Sensor", "Thermal Sensor", "Web Dashboard"]
       },
       ikan: {
-        tag: "Embedded Systems • Automation",
-        title: "Pemberi Makan Ikan Hias Otomatis Berbasis Waktu",
-        desc: "Perangkat otomasi berbasis mikrokontroler yang menggerakkan mekanisme pakan ikan secara terjadwal dan konsisten.",
-        detail: "Menggunakan logika pewaktuan (timer/RTC) untuk memicu motor servo/aktuator pakan pada jam yang telah ditentukan tanpa memerlukan operasi manual.",
-        tech: ["Arduino", "Timer / RTC", "Servo Actuator", "C/C++"]
+        tag: "Embedded Systems • Timed Actuation",
+        title: "Sistem Otomasi Pakan Akuakultur Terjadwal",
+        desc: "Purwarupa sistem mekatronika sederhana berbasis pewaktuan otomatis untuk mengatur jadwal pemberian pakan ikan hias tanpa intervensi manual.",
+        detail: "Mengimplementasikan algoritma penjadwalan berbasis waktu (timer/RTC) pada mikrokontroler untuk menggerakkan aktuator mekanik pakan secara presisi dan konsisten setiap harinya.",
+        tech: ["Arduino", "Timer / RTC", "Actuator Control", "Embedded C/C++"]
       },
       dispenser: {
-        tag: "Sensor • Electronics",
-        title: "Dispenser Air Otomatis Berbasis Sensor",
-        desc: "Rangkaian elektronika kendali aliran air otomatis yang aktif saat sensor mendeteksi keberadaan gelas atau wadah.",
-        detail: "Mengolah sinyal deteksi jarak/objek untuk mengaktifkan katup/pompa air secara presisi dan menghentikannya seketika saat wadah dijauhkan.",
-        tech: ["Sensor Jarak/IR", "Relay / Pompa", "Proteus", "Elektronika Dasar"]
+        tag: "Sensor • Contactless Automation",
+        title: "Dispenser Air Otomatis Berbasis Deteksi Objek",
+        desc: "Rangkaian elektronika kendali aliran air otomatis yang bekerja secara nirsentuh ketika sensor mendeteksi keberadaan wadah di bawah keran.",
+        detail: "Memproses sinyal deteksi jarak dari sensor untuk memicu driver relay/pompa air secara seketika, serta memutus aliran otomatis saat wadah dijauhkan untuk mencegah pemborosan air.",
+        tech: ["Proximity / IR Sensor", "Relay Driver", "Proteus Simulation", "Circuit Design"]
       },
       suhu: {
-        tag: "Instrumentation • Real-Time",
-        title: "Prototype Pengukur Suhu Ruangan Real-Time",
-        desc: "Alat instrumentasi digital untuk mengukur dan menampilkan suhu lingkungan ruangan secara langsung dan akurat.",
-        detail: "Kalibrasi pembacaan sensor termal pada mikrokontroler untuk menyajikan data suhu ruangan secara berkelanjutan.",
-        tech: ["Mikrokontroler", "Sensor Suhu", "Arduino IDE"]
+        tag: "Instrumentation • Real-Time Monitoring",
+        title: "Purwarupa Pemantau Termal Ruangan Real-Time",
+        desc: "Perangkat instrumentasi berbasis mikrokontroler yang dirancang untuk mengukur dan menyajikan pembacaan suhu lingkungan ruangan secara langsung.",
+        detail: "Mengolah sinyal keluaran sensor suhu menjadi informasi numerik yang akurat dan responsif terhadap perubahan temperatur ruangan.",
+        tech: ["Microcontroller", "Temperature Sensor", "Arduino IDE", "Instrumentation"]
       },
       sql: {
-        tag: "Database • Data Engineering",
-        title: "Penyusunan & Pengelolaan Data Berbasis SQL",
-        desc: "Perancangan struktur basis data relasional untuk menyimpan, menyusun, dan mengolah catatan data secara terstruktur.",
-        detail: "Pembuatan skema tabel, normalisasi data, serta penulisan kueri SQL untuk pencarian dan pelaporan data yang cepat.",
-        tech: ["SQL", "Database Design", "Data Query"]
+        tag: "Database • Structured Data Engineering",
+        title: "Perancangan Skema & Pengelolaan Data Berbasis SQL",
+        desc: "Perancangan struktur basis data relasional untuk menyimpan, mengorganisasi, dan mengolah catatan data secara terstruktur.",
+        detail: "Membangun relasi antar tabel, menerapkan integritas data, serta menyusun kueri SQL untuk penarikan dan analisis informasi secara efisien.",
+        tech: ["SQL", "Relational Schema", "Data Querying"]
       }
     };
 
