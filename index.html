@@ -3,592 +3,674 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Viery Daniel Sianturi — Electrical Engineering & Control Systems</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Viery Daniel Sianturi — Electrical Engineering Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
-      --bg-page: #fafaf9;
-      --bg-surface: #ffffff;
-      --ink-primary: #111827;
-      --ink-secondary: #4b5563;
-      --ink-muted: #6b7280;
-      --copper: #b45309;
-      --copper-light: #fef3c7;
-      --copper-border: #fde68a;
-      --slate-dark: #0f172a;
-      --border-subtle: #e5e7eb;
+      --bg-main: #040914;
+      --bg-card: #091326;
+      --bg-card-hover: #0d1b36;
+      --border-card: rgba(56, 189, 248, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --blue-btn: #1d63ed;
+      --blue-cyan: #22d3ee;
+      --blue-text: #38bdf8;
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-page);
-      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-white);
       line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* Top Navigation Bar (Hemat Ruang & Elegan) */
-    .navbar {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(250, 250, 249, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+    /* Canvas Partikel Bintang Halus di Background */
+    #starfield {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
     }
-    .nav-container {
-      max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+
+    /* Custom Cursor Follower (Lingkaran & Titik Biru Mengikuti Mouse) */
+    .cursor-ring {
+      position: fixed; top: 0; left: 0; width: 34px; height: 34px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, border-color 0.2s;
+    }
+    .cursor-dot {
+      position: fixed; top: 0; left: 0; width: 6px; height: 6px;
+      background: #38bdf8; border-radius: 50%;
+      box-shadow: 0 0 10px #38bdf8;
+      pointer-events: none; z-index: 10000;
+      transform: translate(-50%, -50%);
+    }
+    @media (hover: none) {
+      .cursor-ring, .cursor-dot { display: none; }
+    }
+
+    /* Floating Pill Navbar */
+    .nav-wrapper {
+      position: fixed; top: 18px; left: 0; right: 0; z-index: 1000;
+      padding: 0 20px; display: flex; justify-content: center;
+    }
+    .navbar {
+      width: 100%; max-width: 1060px;
+      background: rgba(9, 19, 38, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 26px;
       display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
     .brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800; font-size: 16px; color: var(--ink-primary);
-      text-decoration: none; display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 16px; color: #fff; text-decoration: none;
+      letter-spacing: -0.2px;
     }
-    .brand-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: var(--copper);
-    }
-    .nav-links { display: flex; align-items: center; gap: 26px; list-style: none; }
+    .brand span.blue { color: #3b82f6; }
+    .brand span.dot { color: #38bdf8; margin: 0 3px; }
+
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
     .nav-links a {
-      text-decoration: none; font-size: 13.5px; font-weight: 500;
-      color: var(--ink-secondary); transition: color 0.2s;
+      text-decoration: none; font-size: 13px; font-weight: 500;
+      color: var(--text-muted); padding: 7px 14px; border-radius: 9px;
+      transition: all 0.25s;
     }
-    .nav-links a:hover, .nav-links a.active { color: var(--copper); font-weight: 600; }
-    .nav-cta {
-      padding: 7px 15px; border-radius: 8px; background: var(--ink-primary);
-      color: #fff !important; font-size: 13px !important; font-weight: 600 !important;
-      transition: background 0.2s !important;
+    .nav-links a:hover, .nav-links a.active {
+      color: #fff; background: rgba(59, 130, 246, 0.16);
     }
-    .nav-cta:hover { background: var(--copper) !important; }
 
-    /* Container Utama Padat */
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    /* Container & Section Header */
+    .container { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 96px 0 60px; }
 
-    /* Hero Section Ringkas & Berkelas */
-    .hero {
-      padding: 56px 0 44px;
-      display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 36px; align-items: center;
-      border-bottom: 1px solid var(--border-subtle);
+    .sec-title-wrap { text-align: center; margin-bottom: 48px; }
+    .sec-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      color: #3b82f6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600;
-      color: var(--copper); background: var(--copper-light);
-      border: 1px solid var(--copper-border);
-      padding: 4px 12px; border-radius: 6px; margin-bottom: 16px;
+    .sec-eyebrow::before, .sec-eyebrow::after {
+      content: ''; width: 24px; height: 1px; background: rgba(59, 130, 246, 0.4);
     }
-    .hero h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 42px; font-weight: 800; line-height: 1.15; letter-spacing: -1px;
-      color: var(--ink-primary); margin-bottom: 12px;
+    .sec-title-wrap h2 {
+      font-size: 36px; font-weight: 800; letter-spacing: -0.8px; color: #fff;
+    }
+    .sec-title-wrap h2 span { color: #3b82f6; }
+    .sec-title-wrap p {
+      font-size: 14px; color: var(--text-muted); max-width: 540px; margin: 10px auto 0;
+    }
+
+    /* Hero Section Centered */
+    #home {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 120px 24px 60px; position: relative; z-index: 1;
+    }
+    .hero-hello {
+      font-size: 46px; font-weight: 500; color: #cbd5e1; line-height: 1.15; letter-spacing: -1px;
+    }
+    .hero-name {
+      font-size: 56px; font-weight: 800; line-height: 1.15; letter-spacing: -1.5px;
+      background: linear-gradient(90deg, #ffffff 0%, #38bdf8 50%, #2563eb 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
     }
     .hero-sub {
-      font-size: 17px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 14px;
+      font-size: 16.5px; color: var(--text-muted); margin-bottom: 34px;
     }
-    .hero-sub span { color: var(--copper); border-bottom: 2px solid var(--copper); padding-bottom: 1px; }
-    .hero-desc {
-      font-size: 14.8px; color: var(--ink-secondary); line-height: 1.72; margin-bottom: 24px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
-      border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none;
-      cursor: pointer; transition: all 0.2s; border: 1px solid transparent; font-family: inherit;
-    }
-    .btn-dark { background: var(--ink-primary); color: #fff; }
-    .btn-dark:hover { background: var(--copper); }
-    .btn-light { background: var(--bg-surface); color: var(--ink-primary); border-color: var(--border-subtle); }
-    .btn-light:hover { border-color: var(--ink-primary); }
+    .hero-sub span { color: var(--blue-text); font-weight: 600; }
 
-    /* Kartu Profil Ringkas di Kanan Hero */
-    .profile-card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 16px; padding: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .btn-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 30px; font-size: 13.5px; font-weight: 600;
+      text-decoration: none; transition: all 0.25s; cursor: pointer;
     }
-    .profile-header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-    .profile-header img {
-      width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: top;
-      border: 2px solid var(--copper-border); background: #f3f4f6;
+    .btn-glow {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      box-shadow: 0 0 28px rgba(37, 99, 235, 0.55);
     }
-    .profile-header h2 { font-size: 16.5px; font-weight: 700; color: var(--ink-primary); }
-    .profile-header p { font-size: 12.5px; color: var(--ink-muted); }
-    .profile-meta {
-      border-top: 1px solid var(--border-subtle); padding-top: 14px;
-      display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: var(--ink-secondary);
+    .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(56, 189, 248, 0.7); }
+    .btn-dark-pill {
+      background: rgba(255, 255, 255, 0.03); color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    .profile-meta div { display: flex; justify-content: space-between; }
-    .profile-meta span.val { font-weight: 600; color: var(--ink-primary); }
+    .btn-dark-pill:hover { border-color: #38bdf8; color: #fff; background: rgba(56, 189, 248, 0.08); }
 
-    /* Section Spacing Rapi & Tidak Boros */
-    section { padding: 48px 0; border-bottom: 1px solid var(--border-subtle); }
-    section:last-of-type { border-bottom: none; }
-    .sec-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      margin-bottom: 26px; flex-wrap: wrap; gap: 12px;
+    .scroll-indicator {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: #64748b; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px;
     }
-    .sec-head span {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-      color: var(--copper); text-transform: uppercase; letter-spacing: 1px; display: block;
-    }
-    .sec-head h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px; font-weight: 800; color: var(--ink-primary); letter-spacing: -0.4px;
+    .scroll-line {
+      width: 1px; height: 34px;
+      background: linear-gradient(to bottom, #38bdf8, transparent);
     }
 
-    /* Bento Grid untuk About & Tech Stack */
-    .bento-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
-    .bento-box {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 24px;
-    }
-    .bento-box h3 { font-size: 15.5px; font-weight: 700; margin-bottom: 12px; color: var(--ink-primary); }
-    .skill-row { margin-bottom: 14px; }
-    .skill-row:last-child { margin-bottom: 0; }
-    .skill-cat {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-muted);
-      margin-bottom: 6px; display: block;
-    }
-    .chip {
-      display: inline-block; padding: 5px 11px; border-radius: 6px; font-size: 12.5px;
-      font-weight: 500; background: #f3f4f6; color: var(--ink-primary);
-      margin: 0 5px 6px 0; border: 1px solid transparent; transition: 0.2s;
-    }
-    .chip:hover { background: var(--copper-light); color: var(--copper); border-color: var(--copper-border); }
-
-    /* Tab Switcher untuk Resume (Hemat Tempat) */
-    .tabs { display: flex; gap: 8px; }
-    .tab-btn {
-      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border-subtle);
-      background: var(--bg-surface); color: var(--ink-secondary); font-size: 12.5px;
-      font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.2s;
-    }
-    .tab-btn.active { background: var(--ink-primary); color: #fff; border-color: var(--ink-primary); }
-
-    .exp-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    /* Experience Grid (3 Kolom seperti Referensi) */
+    .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .exp-card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 20px;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 16px; padding: 26px; transition: all 0.3s;
     }
-    .exp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
-    .exp-card h4 { font-size: 15px; font-weight: 700; color: var(--ink-primary); }
-    .exp-badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
-      padding: 3px 8px; border-radius: 5px; background: var(--copper-light); color: var(--copper);
-      white-space: nowrap;
+    .exp-card:hover {
+      background: var(--bg-card-hover); border-color: var(--border-hover);
+      transform: translateY(-4px);
     }
-    .exp-org { font-size: 13px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 8px; }
-    .exp-card p { font-size: 13.5px; color: var(--ink-muted); line-height: 1.6; }
+    .exp-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #38bdf8; display: flex; align-items: center; justify-content: center;
+      font-size: 17px; margin-bottom: 18px;
+    }
+    .exp-year {
+      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      color: #38bdf8; background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 3px 10px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .exp-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+    .exp-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
 
-    /* Projects Grid */
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill-btn {
-      padding: 6px 13px; border-radius: 20px; border: 1px solid var(--border-subtle);
-      background: var(--bg-surface); color: var(--ink-secondary); font-size: 12.5px;
-      font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.2s;
-    }
-    .pill-btn.active { background: var(--copper); color: #fff; border-color: var(--copper); }
-
-    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    /* Recent Projects Grid (2 Kolom dengan Gambar Teknis di Atas) */
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .proj-card {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 22px; display: flex; flex-direction: column;
-      justify-content: space-between; transition: all 0.2s ease;
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 18px; overflow: hidden; transition: all 0.3s;
+      display: flex; flex-direction: column; cursor: pointer;
     }
     .proj-card:hover {
-      border-color: var(--copper); transform: translateY(-3px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.04);
+      border-color: var(--border-hover); transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
     }
-    .proj-meta {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+    .proj-thumb {
+      height: 195px; width: 100%; position: relative; overflow: hidden;
+      background: #0d1b36;
     }
-    .proj-meta i { color: var(--copper); font-size: 17px; }
-    .proj-meta span {
-      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-muted);
-      background: #f3f4f6; padding: 3px 8px; border-radius: 5px;
+    .proj-thumb img {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.85;
+      transition: transform 0.4s ease;
     }
-    .proj-card h3 { font-size: 15.5px; font-weight: 700; color: var(--ink-primary); margin-bottom: 8px; line-height: 1.4; }
-    .proj-card p { font-size: 13.3px; color: var(--ink-muted); line-height: 1.6; margin-bottom: 16px; }
-    .link-detail {
-      background: none; border: none; padding: 0; color: var(--copper);
-      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex;
-      align-items: center; gap: 6px; font-family: inherit;
+    .proj-card:hover .proj-thumb img { transform: scale(1.05); }
+    .proj-thumb::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg-card) 5%, transparent 60%);
     }
-    .link-detail:hover { text-decoration: underline; }
+    .proj-badge {
+      position: absolute; bottom: 14px; left: 20px; z-index: 2;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
+      color: #38bdf8; background: rgba(4, 9, 20, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px; border-radius: 6px; text-transform: uppercase;
+    }
+    .proj-body { padding: 14px 24px 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .proj-body h3 { font-size: 17.5px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+    .proj-body p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+    .proj-tools {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;
+    }
 
-    /* Footer & Contact Compact */
-    .contact-bar {
-      background: var(--slate-dark); color: #fff; border-radius: 16px; padding: 32px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;
+    /* About Me Section (Foto Kiri + Teks & Skill Pills Kanan) */
+    .about-wrap {
+      display: grid; grid-template-columns: 0.8fr 1.3fr; gap: 48px; align-items: center;
     }
-    .contact-bar h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; margin-bottom: 4px; }
-    .contact-bar p { font-size: 13.5px; color: #94a3b8; }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn-copper { background: var(--copper); color: #fff; }
-    .btn-copper:hover { background: #92400e; }
-    .btn-glass {
-      background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16);
+    .about-photo-box {
+      width: 100%; max-width: 310px; aspect-ratio: 4/5; margin: 0 auto;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+      background: #0d1b36;
     }
-    .btn-glass:hover { background: rgba(255,255,255,0.15); }
+    .about-photo-box img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;
+    }
+    .about-eyebrow {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #3b82f6;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; display: block;
+    }
+    .about-content h2 { font-size: 38px; font-weight: 800; margin-bottom: 10px; }
+    .about-content h2 span { color: #3b82f6; }
+    .about-role-line {
+      font-size: 14.5px; font-weight: 600; color: #38bdf8; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .about-content p {
+      font-size: 14.5px; color: var(--text-muted); line-height: 1.78; margin-bottom: 16px;
+    }
+    .about-content strong { color: #fff; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .skill-pill {
+      padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+      background: rgba(37, 99, 235, 0.12); color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.28); transition: 0.2s;
+    }
+    .skill-pill:hover { background: #2563eb; color: #fff; }
 
+    /* Contact Info Cards (3 Kolom seperti Referensi) */
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 860px; margin: 0 auto; }
+    .contact-card {
+      background: var(--bg-card); border: 1px solid var(--border-card);
+      border-radius: 14px; padding: 20px 22px; text-decoration: none;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.25s;
+    }
+    .contact-card:hover {
+      background: var(--bg-card-hover); border-color: var(--border-hover); transform: translateY(-3px);
+    }
+    .contact-left { display: flex; align-items: center; gap: 14px; }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(56, 189, 248, 0.1); color: #38bdf8;
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+    }
+    .contact-card h4 { font-size: 14px; font-weight: 700; color: #fff; }
+    .contact-card span { font-size: 12px; color: var(--text-muted); }
+    .contact-arrow { color: #38bdf8; font-size: 13px; }
+
+    /* Footer */
     footer {
-      text-align: center; padding: 24px 0 36px; font-size: 12.5px; color: var(--ink-muted);
+      position: relative; z-index: 1; text-align: center;
+      padding: 48px 24px 36px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 40px;
     }
+    footer .brand { display: inline-block; margin-bottom: 8px; font-size: 17px; }
+    footer p { font-size: 12.5px; color: #64748b; }
 
-    /* Modal Detail */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
+    /* Modal Detail Proyek */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(4, 9, 20, 0.82); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 3000; padding: 20px;
     }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #fff; max-width: 540px; width: 100%; border-radius: 16px; padding: 28px;
-      position: relative; border-top: 4px solid var(--copper);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #091326; border: 1px solid rgba(56, 189, 248, 0.35);
+      max-width: 560px; width: 100%; border-radius: 18px; padding: 30px; position: relative;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
     }
     .modal-close {
-      position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
-      border-radius: 50%; border: none; background: #f3f4f6; cursor: pointer;
+      position: absolute; top: 18px; right: 18px; width: 32px; height: 32px;
+      border-radius: 50%; border: none; background: rgba(255,255,255,0.08);
+      color: #fff; cursor: pointer;
     }
 
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding: 36px 0; }
-      .hero h1 { font-size: 32px; }
-      .bento-grid, .exp-list, .proj-grid { grid-template-columns: 1fr; }
+      .hero-hello { font-size: 32px; }
+      .hero-name { font-size: 38px; }
+      .exp-grid, .proj-grid, .about-wrap, .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#" class="brand"><span class="brand-dot"></span> Viery Daniel Sianturi</a>
+  <!-- Background Starfield & Custom Cursor -->
+  <canvas id="starfield"></canvas>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Floating Pill Navbar -->
+  <div class="nav-wrapper">
+    <nav class="navbar">
+      <a href="#home" class="brand"><span class="blue">V</span>iery<span class="dot">&bull;</span><span class="blue">S</span>ianturi</a>
       <ul class="nav-links">
-        <li><a href="#about">Profil & Keahlian</a></li>
-        <li><a href="#experience">Rekam Jejak</a></li>
-        <li><a href="#projects">Proyek</a></li>
-        <li><a href="#contact" class="nav-cta">Terhubung</a></li>
+        <li><a href="#home" class="nav-item active">Home</a></li>
+        <li><a href="#experience" class="nav-item">Experience</a></li>
+        <li><a href="#projects" class="nav-item">Projects</a></li>
+        <li><a href="#about" class="nav-item">About</a></li>
+        <li><a href="#contact" class="nav-item">Contact</a></li>
       </ul>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header id="home">
+    <div class="hero-hello">Hello, I'm</div>
+    <h1 class="hero-name">Viery Daniel Sianturi</h1>
+    <p class="hero-sub">Electrical Engineering Student &amp; <span>Control Systems Enthusiast</span></p>
+
+    <div class="hero-cta-group">
+      <a href="#experience" class="btn-pill btn-glow">View My Resume <span>&#8599;</span></a>
+      <a href="#projects" class="btn-pill btn-dark-pill">See Projects</a>
     </div>
-  </nav>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      SCROLL
+    </div>
+  </header>
 
   <div class="container">
 
-    <!-- Hero Section Ringkas -->
-    <header class="hero">
-      <div>
-        <div class="eyebrow"><i class="fas fa-bolt"></i> S1 TEKNIK ELEKTRO • SISTEM KENDALI</div>
-        <h1>Viery Daniel Sianturi</h1>
-        <p class="hero-sub">Fokus pada <span id="typed">Industrial Control & DCS</span></p>
-        <p class="hero-desc">
-          Mahasiswa Teknik Elektro di <strong>Institut Teknologi Del</strong> yang merancang sistem otomasi berbasis <em>Distributed Control System</em> (DCS), sistem tertanam (<em>embedded systems</em>), serta akuisisi data sensor berbasis IoT secara terstruktur dan andal.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-dark"><i class="fas fa-microchip"></i> Lihat Proyek</a>
-          <a href="https://www.linkedin.com/in/vieryy" target="_blank" class="btn btn-light"><i class="fab fa-linkedin"></i> LinkedIn</a>
-          <a href="https://github.com/veryyystr" target="_blank" class="btn btn-light"><i class="fab fa-github"></i> GitHub</a>
-        </div>
-      </div>
-
-      <!-- Kartu Profil Ringkas -->
-      <div class="profile-card">
-        <div class="profile-header">
-          <img src="foto.jpg">
-          <div>
-            <h2>Viery Daniel Sianturi</h2>
-            <p>Electrical Engineering Student</p>
-          </div>
-        </div>
-        <div class="profile-meta">
-          <div><span>Institusi</span> <span class="val">Institut Teknologi Del</span></div>
-          <div><span>Angkatan</span> <span class="val">2024 (Peminatan Kendali)</span></div>
-          <div><span>Magang Industri</span> <span class="val">PT Pindo Deli</span></div>
-          <div><span>Asisten Lab</span> <span class="val">Rangkaian Elektrik & Fisika</span></div>
-        </div>
-      </div>
-    </header>
-
-    <!-- About & Tech Stack (Bento Grid Hemat Ruang) -->
-    <section id="about">
-      <div class="sec-head">
-        <div>
-          <span>01 // RINGKASAN & KOMPETENSI</span>
-          <h2>Profil Rekayasa & Tech Stack</h2>
-        </div>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-box">
-          <h3>Pendekatan Teknis</h3>
-          <p style="font-size:14px; color:var(--ink-secondary); line-height:1.72; margin-bottom:12px;">
-            Mendalami bagaimana sinyal fisik dari sensor lapangan diolah menjadi logika keputusan kendali yang presisi. Berpengalaman menjembatani simulasi rangkaian, pemrograman mikrokontroler, hingga integrasi antarmuka pemantauan berbasis web.
-          </p>
-          <p style="font-size:14px; color:var(--ink-secondary); line-height:1.72;">
-            Pengalaman lapangan melalui program magang di <strong>PT Pindo Deli</strong> serta peran asisten laboratorium melatih ketelitian pengujian instrumen dan analisis sistem secara sistematis.
-          </p>
-        </div>
-
-        <div class="bento-box">
-          <div class="skill-row">
-            <span class="skill-cat">KENDALI INDUSTRI & MIKROKONTROLER</span>
-            <span class="chip">Distributed Control System (DCS)</span>
-            <span class="chip">ESP32</span>
-            <span class="chip">Arduino</span>
-          </div>
-          <div class="skill-row">
-            <span class="skill-cat">SIMULASI & PERANGKAT LUNAK</span>
-            <span class="chip">Proteus</span>
-            <span class="chip">NI Multisim</span>
-            <span class="chip">Arduino IDE</span>
-            <span class="chip">VS Code</span>
-          </div>
-          <div class="skill-row">
-            <span class="skill-cat">PEMROGRAMAN & BASIS DATA</span>
-            <span class="chip">Python</span>
-            <span class="chip">C / C++</span>
-            <span class="chip">SQL</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Organisasi dengan Tab Interaktif -->
+    <!-- Experience Section -->
     <section id="experience">
-      <div class="sec-head">
-        <div>
-          <span>02 // REKAM JEJAK</span>
-          <h2>Pengalaman & Kepemimpinan</h2>
-        </div>
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('work', this)">Industri & Laboratorium</button>
-          <button class="tab-btn" onclick="switchTab('org', this)">Organisasi & Kompetisi</button>
-        </div>
+      <div class="sec-title-wrap">
+        <div class="sec-eyebrow">BACKGROUND</div>
+        <h2>Exper<span>ience</span></h2>
+        <p>Rekam jejak lapangan industri, asistensi laboratorium, dan kepemimpinan organisasi di bidang Teknik Elektro.</p>
       </div>
 
-      <!-- Tab 1: Industri & Lab -->
-      <div id="tab-work" class="exp-list">
+      <div class="exp-grid">
         <div class="exp-card">
-          <div class="exp-top">
-            <h4>Peserta Magang Mandiri</h4>
-            <span class="exp-badge">Industri</span>
-          </div>
-          <div class="exp-org">PT Pindo Deli</div>
-          <p>Mengobservasi sistem operasional manufaktur, instrumentasi lapangan, serta alur kendali proses pada lingkungan industri berskala besar.</p>
+          <div class="exp-icon"><i class="fas fa-industry"></i></div>
+          <span class="exp-year">Industrial Internship</span>
+          <h3>Peserta Magang Mandiri — PT Pindo Deli</h3>
+          <p>Mengobservasi operasional manufaktur, instrumentasi lapangan, serta penerapan logika kendali proses pada lingkungan industri berskala besar.</p>
         </div>
 
         <div class="exp-card">
-          <div class="exp-top">
-            <h4>S1 Teknik Elektro — Sistem Kendali</h4>
-            <span class="exp-badge">2024 – Sekarang</span>
-          </div>
-          <div class="exp-org">Institut Teknologi Del</div>
-          <p>Fokus pada analisis sistem dinamis, instrumentasi, sistem tertanam, serta perancangan logika otomasi.</p>
+          <div class="exp-icon"><i class="fas fa-bolt"></i></div>
+          <span class="exp-year">Lab Assistant</span>
+          <h3>Asisten Praktikum Rangkaian Elektrik — IT Del</h3>
+          <p>Membimbing mahasiswa dalam analisis rangkaian arus searah maupun bolak-balik serta pengoperasian instrumen ukur laboratorium.</p>
         </div>
 
         <div class="exp-card">
-          <div class="exp-top">
-            <h4>Asisten Praktikum Rangkaian Elektrik</h4>
-            <span class="exp-badge">Laboratorium</span>
-          </div>
-          <div class="exp-org">Institut Teknologi Del</div>
-          <p>Membimbing mahasiswa dalam analisis rangkaian listrik serta penggunaan instrumen ukur (osiloskop, multimeter, dan catu daya).</p>
+          <div class="exp-icon"><i class="fas fa-atom"></i></div>
+          <span class="exp-year">Lab Assistant</span>
+          <h3>Asisten Praktikum Fisika Dasar 1 — IT Del</h3>
+          <p>Mendampingi pelaksanaan praktikum mekanika dan kalor serta mengevaluasi ketepatan analisis data laporan percobaan mahasiswa.</p>
         </div>
 
         <div class="exp-card">
-          <div class="exp-top">
-            <h4>Asisten Praktikum Fisika Dasar 1</h4>
-            <span class="exp-badge">Laboratorium</span>
-          </div>
-          <div class="exp-org">Institut Teknologi Del</div>
-          <p>Mendampingi pelaksanaan praktikum mekanika dan kalor serta mengevaluasi ketepatan analisis data laporan mahasiswa.</p>
-        </div>
-      </div>
-
-      <!-- Tab 2: Organisasi & Lomba -->
-      <div id="tab-org" class="exp-list" style="display:none;">
-        <div class="exp-card">
-          <div class="exp-top">
-            <h4>ANGEL Hackathon Innovation 2026</h4>
-            <span class="exp-badge">Kompetisi</span>
-          </div>
-          <div class="exp-org">Peserta Inovasi Teknologi</div>
-          <p>Berpartisipasi dalam perancangan solusi teknologi berbasis tim dalam kompetisi inovasi tingkat mahasiswa.</p>
+          <div class="exp-icon"><i class="fas fa-trophy"></i></div>
+          <span class="exp-year">2026</span>
+          <h3>ANGEL Hackathon Innovation &amp; UiPath Automation</h3>
+          <p>Berpartisipasi dalam kompetisi inovasi teknologi berbasis tim serta pelatihan otomasi proses industri bersama UiPath x IOH.</p>
         </div>
 
         <div class="exp-card">
-          <div class="exp-top">
-            <h4>Automation Webinar — UiPath x IOH</h4>
-            <span class="exp-badge">Pelatihan</span>
-          </div>
-          <div class="exp-org">Partisipan Otomasi Proses</div>
-          <p>Mempelajari penerapan otomasi proses perangkat lunak dan integrasi efisiensi alur kerja digital.</p>
+          <div class="exp-icon"><i class="fas fa-users"></i></div>
+          <span class="exp-year">2024 – Sekarang</span>
+          <h3>Himpunan Teknik Elektro &amp; BEM Sarpras — IT Del</h3>
+          <p>Aktif dalam pengembangan keprofesian mahasiswa elektro serta pengelolaan sarana dan prasarana kegiatan kampus.</p>
         </div>
 
         <div class="exp-card">
-          <div class="exp-top">
-            <h4>Himpunan & BEM IT Del</h4>
-            <span class="exp-badge">2024 – Sekarang</span>
-          </div>
-          <div class="exp-org">Institut Teknologi Del</div>
-          <p>Aktif sebagai Anggota Himpunan Mahasiswa Teknik Elektro serta Anggota BEM Divisi Sarana dan Prasarana.</p>
-        </div>
-
-        <div class="exp-card">
-          <div class="exp-top">
-            <h4>Kepemimpinan & Olimpiade Sains</h4>
-            <span class="exp-badge">Rekam Jejak</span>
-          </div>
-          <div class="exp-org">SMAN 5 Tualang & SMAN Plus Riau</div>
-          <p>Ketua & Sekretaris Paskibraka SMAN 5 Tualang, Danton LKBB SMAN Plus Riau, Anggota OSIS, serta Peserta OSN-K Biologi.</p>
+          <div class="exp-icon"><i class="fas fa-award"></i></div>
+          <span class="exp-year">Leadership</span>
+          <h3>Ketua &amp; Sekretaris Paskibraka / Danton LKBB</h3>
+          <p>Memimpin pasukan Paskibraka SMAN 5 Tualang, Danton LKBB SMAN Plus Riau, pengurus OSIS, serta peserta OSN-K Biologi.</p>
         </div>
       </div>
     </section>
 
-    <!-- Projects (Termasuk Studi Kasus DCS) -->
+    <!-- Recent Projects Section -->
     <section id="projects">
-      <div class="sec-head">
-        <div>
-          <span>03 // KARYA REKAYASA</span>
-          <h2>Portofolio Proyek</h2>
-        </div>
-        <div class="filter-pills">
-          <button class="pill-btn active" data-filter="all">Semua (6)</button>
-          <button class="pill-btn" data-filter="control">Kendali & DCS</button>
-          <button class="pill-btn" data-filter="iot">IoT & Web</button>
-          <button class="pill-btn" data-filter="embedded">Otomasi & SQL</button>
-        </div>
+      <div class="sec-title-wrap">
+        <div class="sec-eyebrow">PORTFOLIO</div>
+        <h2>Recent <span>Projects</span></h2>
+        <p>Kumpulan proyek rekayasa kendali proses, sistem tertanam, pemantauan berbasis IoT, dan pengelolaan basis data.</p>
       </div>
 
       <div class="proj-grid">
-        <div class="proj-card" data-cat="control">
-          <div>
-            <div class="proj-meta"><i class="fas fa-industry"></i><span>DCS • Case Study</span></div>
-            <h3>Logika Interlock & Kendali Level Dua Tangki Berbasis DCS</h3>
-            <p>Perancangan logika kontrol dan proteksi <em>interlock</em> berbasis DCS untuk menjaga kestabilan level cairan serta koordinasi pompa dan katup kontrol.</p>
+        <!-- Project 1 -->
+        <div class="proj-card" onclick="openModal('dcs')">
+          <div class="proj-thumb">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="DCS Control System">
+            <span class="proj-badge">DCS • CASE STUDY</span>
           </div>
-          <button class="link-detail" onclick="openModal('dcs')">Detail Arsitektur & Studi Kasus →</button>
+          <div class="proj-body">
+            <div>
+              <h3>Logika Interlock &amp; Kendali Level Dua Tangki Berbasis DCS</h3>
+              <p>Perancangan logika kontrol dan proteksi interlock berbasis Distributed Control System untuk menjaga kestabilan level cairan antar tangki.</p>
+            </div>
+            <div class="proj-tools">DCS &bull; Interlock Logic &bull; Level Control</div>
+          </div>
         </div>
 
-        <div class="proj-card" data-cat="iot">
-          <div>
-            <div class="proj-meta"><i class="fas fa-water"></i><span>IoT • Web</span></div>
-            <h3>Pemantauan Kualitas Air (pH & Suhu) Berbasis Web</h3>
-            <p>Akuisisi data sensor pH dan suhu secara <em>real-time</em> menggunakan mikrokontroler yang ditampilkan langsung pada antarmuka pemantauan web.</p>
+        <!-- Project 2 -->
+        <div class="proj-card" onclick="openModal('ph')">
+          <div class="proj-thumb">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="IoT Water Monitoring">
+            <span class="proj-badge">IOT • WEB TELEMETRY</span>
           </div>
-          <button class="link-detail" onclick="openModal('ph')">Detail Arsitektur →</button>
+          <div class="proj-body">
+            <div>
+              <h3>Sistem Pemantauan Kualitas Air (pH &amp; Suhu) Berbasis Web</h3>
+              <p>Akuisisi data sensor pH dan sensor termal secara real-time menggunakan mikrokontroler yang terhubung ke dashboard pemantauan web.</p>
+            </div>
+            <div class="proj-tools">ESP32 / Arduino &bull; pH Sensor &bull; Web Dashboard</div>
+          </div>
         </div>
 
-        <div class="proj-card" data-cat="embedded">
-          <div>
-            <div class="proj-meta"><i class="fas fa-clock"></i><span>Embedded • RTC</span></div>
-            <h3>Sistem Otomasi Pakan Akuakultur Terjadwal</h3>
-            <p>Purwarupa aktuator mekanik berbasis pewaktuan presisi untuk mengotomatisasi distribusi pakan ikan hias secara berkala dan konsisten.</p>
+        <!-- Project 3 -->
+        <div class="proj-card" onclick="openModal('ikan')">
+          <div class="proj-thumb">
+            <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=80" alt="Embedded Automation">
+            <span class="proj-badge">EMBEDDED • AUTOMATION</span>
           </div>
-          <button class="link-detail" onclick="openModal('ikan')">Detail Arsitektur →</button>
+          <div class="proj-body">
+            <div>
+              <h3>Sistem Otomasi Pakan Akuakultur Terjadwal</h3>
+              <p>Purwarupa aktuator mekanik berbasis pewaktuan presisi untuk mengotomatisasi distribusi pakan ikan hias secara berkala dan konsisten.</p>
+            </div>
+            <div class="proj-tools">Arduino &bull; Timer / RTC &bull; Embedded C++</div>
+          </div>
         </div>
 
-        <div class="proj-card" data-cat="embedded">
-          <div>
-            <div class="proj-meta"><i class="fas fa-faucet"></i><span>Sensor • Otomasi</span></div>
-            <h3>Dispenser Air Otomatis Berbasis Deteksi Objek</h3>
-            <p>Rangkaian kendali aliran fluida nirsentuh menggunakan sensor jarak untuk memicu katup aliran secara responsif dan hemat air.</p>
+        <!-- Project 4 -->
+        <div class="proj-card" onclick="openModal('dispenser')">
+          <div class="proj-thumb">
+            <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=900&q=80" alt="Sensor Circuit">
+            <span class="proj-badge">SENSOR • ELECTRONICS</span>
           </div>
-          <button class="link-detail" onclick="openModal('dispenser')">Detail Arsitektur →</button>
+          <div class="proj-body">
+            <div>
+              <h3>Dispenser Air Otomatis Berbasis Deteksi Objek</h3>
+              <p>Rangkaian kendali aliran fluida nirsentuh menggunakan sensor jarak untuk memicu katup aliran air secara responsif dan efisien.</p>
+            </div>
+            <div class="proj-tools">Proximity Sensor &bull; Relay &bull; Proteus</div>
+          </div>
         </div>
 
-        <div class="proj-card" data-cat="iot">
-          <div>
-            <div class="proj-meta"><i class="fas fa-thermometer-half"></i><span>Instrumentation</span></div>
-            <h3>Purwarupa Pemantau Termal Ruangan Real-Time</h3>
-            <p>Perangkat instrumentasi digital berbasis sensor termal untuk memantau fluktuasi suhu lingkungan secara kontinu dengan pembacaan langsung.</p>
+        <!-- Project 5 -->
+        <div class="proj-card" onclick="openModal('suhu')">
+          <div class="proj-thumb">
+            <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=900&q=80" alt="Thermal Monitoring">
+            <span class="proj-badge">INSTRUMENTATION</span>
           </div>
-          <button class="link-detail" onclick="openModal('suhu')">Detail Arsitektur →</button>
+          <div class="proj-body">
+            <div>
+              <h3>Purwarupa Pemantau Termal Ruangan Real-Time</h3>
+              <p>Perangkat instrumentasi digital berbasis sensor termal untuk memantau fluktuasi suhu lingkungan secara kontinu dengan pembacaan langsung.</p>
+            </div>
+            <div class="proj-tools">Microcontroller &bull; Thermal Sensor &bull; Arduino IDE</div>
+          </div>
         </div>
 
-        <div class="proj-card" data-cat="embedded">
-          <div>
-            <div class="proj-meta"><i class="fas fa-database"></i><span>Database • SQL</span></div>
-            <h3>Perancangan Skema & Pengelolaan Data Berbasis SQL</h3>
-            <p>Pemodelan basis data relasional terstruktur untuk mendukung penyimpanan, pengindeksan, serta kueri pengambilan data yang efisien.</p>
+        <!-- Project 6 -->
+        <div class="proj-card" onclick="openModal('sql')">
+          <div class="proj-thumb">
+            <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=80" alt="SQL Database">
+            <span class="proj-badge">DATABASE • SQL</span>
           </div>
-          <button class="link-detail" onclick="openModal('sql')">Detail Arsitektur →</button>
+          <div class="proj-body">
+            <div>
+              <h3>Perancangan Skema &amp; Pengelolaan Data Berbasis SQL</h3>
+              <p>Pemodelan basis data relasional terstruktur untuk mendukung penyimpanan, pengindeksan, serta kueri pengambilan data yang efisien.</p>
+            </div>
+            <div class="proj-tools">SQL &bull; Relational Schema &bull; Python</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Bar Compact -->
+    <!-- About Me Section (Dengan Foto Berbingkai seperti Referensi) -->
+    <section id="about">
+      <div class="about-wrap">
+        <div class="about-photo-box">
+          <!-- Pastikan Anda mengunggah foto Anda ke GitHub dengan nama foto.jpg -->
+          <img src="foto.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Viery+Daniel+Sianturi&background=1d63ed&color=fff&size=500'" alt="Viery Daniel Sianturi">
+        </div>
+
+        <div class="about-content">
+          <span class="about-eyebrow">WHO I AM</span>
+          <h2>About <span>Me</span></h2>
+          <div class="about-role-line">
+            <i class="fas fa-bolt"></i> Electrical Engineering Student — Control Systems
+          </div>
+          <p>
+            Halo! Saya <strong>Viery Daniel Sianturi</strong>, mahasiswa S1 Teknik Elektro angkatan 2024 di <strong>Institut Teknologi Del</strong> dengan peminatan <strong>Sistem Kendali</strong>. Saya memiliki ketertarikan kuat pada integrasi sistem otomasi industri, perangkat keras tertanam, dan pemantauan berbasis IoT.
+          </p>
+          <p>
+            Melalui pengalaman magang industri di <strong>PT Pindo Deli</strong> serta peran sebagai asisten praktikum laboratorium, saya terbiasa memadukan analisis rangkaian, simulasi perangkat lunak, dan pengujian lapangan secara sistematis untuk menjawab tantangan rekayasa nyata.
+          </p>
+
+          <div class="skill-pills">
+            <span class="skill-pill">DCS</span>
+            <span class="skill-pill">ESP32</span>
+            <span class="skill-pill">Arduino</span>
+            <span class="skill-pill">Proteus</span>
+            <span class="skill-pill">Multisim</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">C / C++</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Info Section -->
     <section id="contact">
-      <div class="contact-bar">
-        <div>
-          <h3>Mari Terhubung & Berdiskusi</h3>
-          <p>Terbuka untuk diskusi seputar Sistem Kendali, Otomasi Industri, Embedded Systems, dan proyek kolaborasi.</p>
-        </div>
-        <div class="contact-actions">
-          <a href="https://www.linkedin.com/in/vieryy" target="_blank" class="btn btn-copper"><i class="fab fa-linkedin"></i> LinkedIn</a>
-          <a href="https://github.com/veryyystr" target="_blank" class="btn btn-glass"><i class="fab fa-github"></i> GitHub</a>
-          <button onclick="copyLink(this)" class="btn btn-glass"><i class="fas fa-link"></i> Salin Profil</button>
-        </div>
+      <div class="sec-title-wrap">
+        <div class="sec-eyebrow">GET IN TOUCH</div>
+        <h2>Contact <span>Info</span></h2>
+        <p>Silakan terhubung melalui salah satu platform di bawah ini untuk diskusi proyek maupun kolaborasi.</p>
+      </div>
+
+      <div class="contact-grid">
+        <a href="https://www.linkedin.com/in/vieryy" target="_blank" class="contact-card">
+          <div class="contact-left">
+            <div class="contact-icon"><i class="fab fa-linkedin-in"></i></div>
+            <div>
+              <h4>LinkedIn</h4>
+              <span>linkedin.com/in/vieryy</span>
+            </div>
+          </div>
+          <span class="contact-arrow">&#8599;</span>
+        </a>
+
+        <a href="https://github.com/veryyystr" target="_blank" class="contact-card">
+          <div class="contact-left">
+            <div class="contact-icon"><i class="fab fa-github"></i></div>
+            <div>
+              <h4>GitHub</h4>
+              <span>github.com/veryyystr</span>
+            </div>
+          </div>
+          <span class="contact-arrow">&#8599;</span>
+        </a>
+
+        <a href="javascript:void(0)" onclick="copyPortfolio(this)" class="contact-card">
+          <div class="contact-left">
+            <div class="contact-icon"><i class="fas fa-link"></i></div>
+            <div>
+              <h4>Portfolio URL</h4>
+              <span id="copyLabel">veryyystr.github.io</span>
+            </div>
+          </div>
+          <span class="contact-arrow"><i class="fas fa-copy"></i></span>
+        </a>
       </div>
     </section>
-
-    <footer>
-      &copy; 2026 Viery Daniel Sianturi — S1 Teknik Elektro, Institut Teknologi Del
-    </footer>
 
   </div>
 
-  <!-- Modal Detail Proyek -->
-  <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-card">
+  <!-- Footer -->
+  <footer>
+    <a href="#home" class="brand"><span class="blue">V</span>iery<span class="dot">&bull;</span><span class="blue">S</span>ianturi</a>
+    <p>Electrical Engineering Student &mdash; Institut Teknologi Del</p>
+    <p style="margin-top:4px;">&copy; 2026 Viery Daniel Sianturi. All rights reserved.</p>
+  </footer>
+
+  <!-- Modal Pop-up Detail Proyek -->
+  <div class="modal-overlay" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
       <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
-      <span class="exp-badge" id="mTag">Tag</span>
-      <h3 id="mTitle" style="font-size:19px; margin:10px 0;">Judul</h3>
-      <p id="mDesc" style="font-size:14px; color:var(--ink-secondary); margin-bottom:14px;"></p>
-      <div style="background:var(--bg-page); padding:14px; border-radius:10px; border:1px solid var(--border-subtle);">
-        <strong style="font-size:12.5px; color:var(--ink-primary);">Implementasi & Logika Sistem:</strong>
-        <p id="mDetail" style="font-size:13.5px; color:var(--ink-secondary); margin-top:6px;"></p>
+      <span class="exp-year" id="mTag">Tag</span>
+      <h3 id="mTitle" style="font-size:20px; color:#fff; margin-bottom:10px;">Judul</h3>
+      <p id="mDesc" style="font-size:14px; color:#94a3b8; margin-bottom:16px;"></p>
+      <div style="background:rgba(255,255,255,0.03); padding:16px; border-radius:12px; border:1px solid rgba(56,189,248,0.2);">
+        <strong style="font-size:12.5px; color:#38bdf8;">Implementasi &amp; Arsitektur Teknis:</strong>
+        <p id="mDetail" style="font-size:13.5px; color:#cbd5e1; margin-top:6px;"></p>
       </div>
-      <div id="mTech" style="margin-top:14px;"></div>
+      <div class="skill-pills" id="mTech" style="margin-top:16px;"></div>
     </div>
   </div>
 
   <script>
-    // 1. Efek Ketik Ringkas
-    const words = ["Industrial Control & DCS", "Embedded Systems & IoT", "Instrumentation & Automation"];
-    let i = 0, j = 0, del = false;
-    const el = document.getElementById("typed");
-    function loop() {
-      const w = words[i];
-      el.textContent = del ? w.slice(0, j--) : w.slice(0, j++);
-      if (!del && j === w.length + 1) { del = true; setTimeout(loop, 1600); return; }
-      if (del && j === 0) { del = false; i = (i + 1) % words.length; }
-      setTimeout(loop, del ? 40 : 80);
-    }
-    loop();
+    // 1. Custom Cursor Follower (Lingkaran + Titik Biru Mengikuti Mouse)
+    const ring = document.getElementById('cursorRing');
+    const dot = document.getElementById('cursorDot');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
 
-    // 2. Tab Switcher Pengalaman
-    function switchTab(tab, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-work').style.display = tab === 'work' ? 'grid' : 'none';
-      document.getElementById('tab-org').style.display = tab === 'org' ? 'grid' : 'none';
-    }
+    window.addEventListener('mousemove', e => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      dot.style.left = mouseX + 'px';
+      dot.style.top = mouseY + 'px';
+    });
 
-    // 3. Filter Proyek
-    document.querySelectorAll('.pill-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.proj-card').forEach(c => {
-          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
-        });
+    function animateCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // 2. Background Starfield Halus
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = Array.from({ length: 70 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.3 + 0.3,
+        a: Math.random() * 0.5 + 0.15
+      }));
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(148, 197, 255, ${s.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+    drawStars();
+
+    // 3. Active Navbar on Scroll
+    const sections = document.querySelectorAll('header[id], section[id]');
+    const navItems = document.querySelectorAll('.nav-item');
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 220) current = sec.getAttribute('id');
+      });
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href') === '#' + current) item.classList.add('active');
       });
     });
 
-    // 4. Data Modal Proyek
+    // 4. Data Modal Detail Proyek
     const db = {
       dcs: {
         tag: "DCS • Case Study & Control Logic",
@@ -640,16 +722,16 @@
       document.getElementById('mTitle').textContent = d.title;
       document.getElementById('mDesc').textContent = d.desc;
       document.getElementById('mDetail').textContent = d.detail;
-      document.getElementById('mTech').innerHTML = d.tech.map(t => `<span class="chip">${t}</span>`).join('');
+      document.getElementById('mTech').innerHTML = d.tech.map(t => `<span class="skill-pill">${t}</span>`).join('');
       document.getElementById('modal').classList.add('open');
     }
     function closeModal() { document.getElementById('modal').classList.remove('open'); }
 
-    function copyLink(btn) {
-      navigator.clipboard.writeText('https://www.linkedin.com/in/vieryy');
-      const old = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-check"></i> Tersalin!';
-      setTimeout(() => btn.innerHTML = old, 1800);
+    function copyPortfolio() {
+      navigator.clipboard.writeText('https://veryyystr.github.io');
+      const lbl = document.getElementById('copyLabel');
+      lbl.textContent = 'Link Tersalin!';
+      setTimeout(() => lbl.textContent = 'veryyystr.github.io', 1800);
     }
   </script>
 </body>
