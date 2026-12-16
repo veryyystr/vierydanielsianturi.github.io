@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Viery Daniel Sianturi — Electrical Engineering Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     :root {
       --bg-main: #040914;
-      --bg-card: #091326;
-      --bg-card-hover: #0d1b36;
-      --border-card: rgba(56, 189, 248, 0.14);
-      --border-hover: rgba(56, 189, 248, 0.45);
+      --bg-card: rgba(9, 19, 38, 0.86);
+      --bg-card-hover: rgba(14, 29, 58, 0.95);
+      --border-card: rgba(56, 189, 248, 0.18);
+      --border-hover: rgba(56, 189, 248, 0.55);
       --blue-btn: #1d63ed;
       --blue-cyan: #22d3ee;
       --blue-text: #38bdf8;
@@ -29,18 +29,17 @@
       overflow-x: hidden;
     }
 
-    /* Canvas Partikel Bintang Halus di Background */
-    #starfield {
+    /* Canvas Latar Permainan 2D */
+    #gameCanvas {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
     }
 
-    /* Custom Cursor Follower (Lingkaran & Titik Biru Mengikuti Mouse) */
+    /* Custom Cursor Follower */
     .cursor-ring {
       position: fixed; top: 0; left: 0; width: 34px; height: 34px;
-      border: 1.5px solid rgba(56, 189, 248, 0.55); border-radius: 50%;
+      border: 1.5px solid rgba(56, 189, 248, 0.6); border-radius: 50%;
       pointer-events: none; z-index: 9999;
       transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, border-color 0.2s;
     }
     .cursor-dot {
       position: fixed; top: 0; left: 0; width: 6px; height: 6px;
@@ -62,11 +61,11 @@
       width: 100%; max-width: 1060px;
       background: rgba(9, 19, 38, 0.78);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: 16px;
       padding: 12px 26px;
       display: flex; align-items: center; justify-content: space-between;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
     .brand {
       font-weight: 700; font-size: 16px; color: #fff; text-decoration: none;
@@ -82,7 +81,7 @@
       transition: all 0.25s;
     }
     .nav-links a:hover, .nav-links a.active {
-      color: #fff; background: rgba(59, 130, 246, 0.16);
+      color: #fff; background: rgba(59, 130, 246, 0.18);
     }
 
     /* Container & Section Header */
@@ -96,7 +95,7 @@
       color: #3b82f6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
     }
     .sec-eyebrow::before, .sec-eyebrow::after {
-      content: ''; width: 24px; height: 1px; background: rgba(59, 130, 246, 0.4);
+      content: ''; width: 24px; height: 1px; background: rgba(59, 130, 246, 0.45);
     }
     .sec-title-wrap h2 {
       font-size: 36px; font-weight: 800; letter-spacing: -0.8px; color: #fff;
@@ -112,8 +111,15 @@
       align-items: center; justify-content: center; text-align: center;
       padding: 120px 24px 60px; position: relative; z-index: 1;
     }
+    .hud-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      color: #38bdf8; background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 14px; border-radius: 4px; margin-bottom: 18px;
+      letter-spacing: 1.5px;
+    }
     .hero-hello {
-      font-size: 46px; font-weight: 500; color: #cbd5e1; line-height: 1.15; letter-spacing: -1px;
+      font-size: 44px; font-weight: 500; color: #cbd5e1; line-height: 1.15; letter-spacing: -1px;
     }
     .hero-name {
       font-size: 56px; font-weight: 800; line-height: 1.15; letter-spacing: -1.5px;
@@ -122,41 +128,74 @@
       margin-bottom: 16px;
     }
     .hero-sub {
-      font-size: 16.5px; color: var(--text-muted); margin-bottom: 34px;
+      font-size: 17px; color: #cbd5e1; margin-bottom: 36px; min-height: 28px;
     }
-    .hero-sub span { color: var(--blue-text); font-weight: 600; }
+    .hero-sub span.typed-role {
+      color: #38bdf8; font-weight: 700;
+    }
+    .typed-cursor {
+      display: inline-block; width: 2px; height: 18px; background: #38bdf8;
+      margin-left: 3px; vertical-align: middle; animation: blink 0.75s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-    .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-    .btn-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 26px; border-radius: 30px; font-size: 13.5px; font-weight: 600;
-      text-decoration: none; transition: all 0.25s; cursor: pointer;
+    /* Tombol Unik Potongan Sudut Cyber-Cut (Chamfered Buttons) */
+    .hero-cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    .btn-cyber {
+      position: relative; display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 30px; font-size: 13.5px; font-weight: 700;
+      text-decoration: none; letter-spacing: 0.4px; cursor: pointer;
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      transition: all 0.25s ease; overflow: hidden;
     }
-    .btn-glow {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-      box-shadow: 0 0 28px rgba(37, 99, 235, 0.55);
+    .btn-cyber-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #fff;
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.5);
     }
-    .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(56, 189, 248, 0.7); }
-    .btn-dark-pill {
-      background: rgba(255, 255, 255, 0.03); color: #cbd5e1;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .btn-cyber-primary::before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-25deg); transition: 0.5s;
     }
-    .btn-dark-pill:hover { border-color: #38bdf8; color: #fff; background: rgba(56, 189, 248, 0.08); }
+    .btn-cyber-primary:hover::before { left: 130%; }
+    .btn-cyber-primary:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #3b82f6, #38bdf8);
+    }
+
+    .btn-cyber-secondary {
+      background: rgba(56, 189, 248, 0.28);
+      padding: 1.5px;
+    }
+    .btn-cyber-secondary-inner {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12.5px 28px; background: #071124; color: #e2e8f0;
+      clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+      transition: 0.25s;
+    }
+    .btn-cyber-secondary:hover {
+      background: #38bdf8; transform: translateY(-3px);
+    }
+    .btn-cyber-secondary:hover .btn-cyber-secondary-inner {
+      background: #0c1e3e; color: #fff;
+    }
 
     .scroll-indicator {
-      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
       color: #64748b; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px;
     }
     .scroll-line {
-      width: 1px; height: 34px;
+      width: 1px; height: 32px;
       background: linear-gradient(to bottom, #38bdf8, transparent);
     }
 
-    /* Experience Grid (3 Kolom seperti Referensi) */
+    /* Experience Grid (3 Kolom) */
     .exp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .exp-card {
-      background: var(--bg-card); border: 1px solid var(--border-card);
+      background: var(--bg-card); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-card);
       border-radius: 16px; padding: 26px; transition: all 0.3s;
     }
     .exp-card:hover {
@@ -165,7 +204,7 @@
     }
     .exp-icon {
       width: 42px; height: 42px; border-radius: 11px;
-      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(59, 130, 246, 0.3);
+      background: rgba(37, 99, 235, 0.16); border: 1px solid rgba(59, 130, 246, 0.32);
       color: #38bdf8; display: flex; align-items: center; justify-content: center;
       font-size: 17px; margin-bottom: 18px;
     }
@@ -178,10 +217,11 @@
     .exp-card h3 { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.4; }
     .exp-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
 
-    /* Recent Projects Grid (2 Kolom dengan Gambar Teknis di Atas) */
+    /* Recent Projects Grid (2 Kolom) */
     .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .proj-card {
-      background: var(--bg-card); border: 1px solid var(--border-card);
+      background: var(--bg-card); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-card);
       border-radius: 18px; overflow: hidden; transition: all 0.3s;
       display: flex; flex-direction: column; cursor: pointer;
     }
@@ -200,13 +240,13 @@
     .proj-card:hover .proj-thumb img { transform: scale(1.05); }
     .proj-thumb::after {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to top, var(--bg-card) 5%, transparent 60%);
+      background: linear-gradient(to top, #091326 5%, transparent 60%);
     }
     .proj-badge {
       position: absolute; bottom: 14px; left: 20px; z-index: 2;
       font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;
-      color: #38bdf8; background: rgba(4, 9, 20, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8; background: rgba(4, 9, 20, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 4px 10px; border-radius: 6px; text-transform: uppercase;
     }
     .proj-body { padding: 14px 24px 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
@@ -216,14 +256,14 @@
       font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #64748b;
     }
 
-    /* About Me Section (Foto Kiri + Teks & Skill Pills Kanan) */
+    /* About Me Section */
     .about-wrap {
       display: grid; grid-template-columns: 0.8fr 1.3fr; gap: 48px; align-items: center;
     }
     .about-photo-box {
       width: 100%; max-width: 310px; aspect-ratio: 4/5; margin: 0 auto;
       border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
       background: #0d1b36;
     }
@@ -247,15 +287,16 @@
     .skill-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
     .skill-pill {
       padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
-      background: rgba(37, 99, 235, 0.12); color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.28); transition: 0.2s;
+      background: rgba(37, 99, 235, 0.14); color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3); transition: 0.2s;
     }
     .skill-pill:hover { background: #2563eb; color: #fff; }
 
-    /* Contact Info Cards (3 Kolom seperti Referensi) */
+    /* Contact Info Cards (3 Kolom termasuk Instagram Anda) */
     .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 860px; margin: 0 auto; }
     .contact-card {
-      background: var(--bg-card); border: 1px solid var(--border-card);
+      background: var(--bg-card); backdrop-filter: blur(8px);
+      border: 1px solid var(--border-card);
       border-radius: 14px; padding: 20px 22px; text-decoration: none;
       display: flex; align-items: center; justify-content: space-between;
       transition: all 0.25s;
@@ -266,17 +307,57 @@
     .contact-left { display: flex; align-items: center; gap: 14px; }
     .contact-icon {
       width: 40px; height: 40px; border-radius: 10px;
-      background: rgba(56, 189, 248, 0.1); color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12); color: #38bdf8;
       display: flex; align-items: center; justify-content: center; font-size: 17px;
     }
     .contact-card h4 { font-size: 14px; font-weight: 700; color: #fff; }
     .contact-card span { font-size: 12px; color: var(--text-muted); }
     .contact-arrow { color: #38bdf8; font-size: 13px; }
 
+    /* Floating Music Player Widget (Pojok Kanan Bawah) */
+    .music-widget {
+      position: fixed; right: 20px; bottom: 20px; z-index: 1500;
+      background: rgba(9, 19, 38, 0.88); backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 14px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .music-play-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 13px; transition: 0.2s;
+    }
+    .music-play-btn:hover { transform: scale(1.06); }
+    .music-meta { display: flex; flex-direction: column; max-width: 140px; }
+    .music-title {
+      font-size: 11.5px; font-weight: 700; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .music-sub {
+      font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #38bdf8;
+    }
+    .eq-bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+    .eq-bars span {
+      width: 3px; height: 4px; background: #38bdf8; border-radius: 2px; transition: 0.2s;
+    }
+    .music-widget.playing .eq-bars span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .music-widget.playing .eq-bars span:nth-child(2) { animation: eq 0.4s infinite alternate 0.2s; }
+    .music-widget.playing .eq-bars span:nth-child(3) { animation: eq 0.7s infinite alternate 0.1s; }
+    @keyframes eq { from { height: 3px; } to { height: 14px; } }
+    .music-upload-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      color: #94a3b8; width: 28px; height: 28px; border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 11px; transition: 0.2s;
+    }
+    .music-upload-btn:hover { color: #fff; border-color: #38bdf8; }
+
     /* Footer */
     footer {
       position: relative; z-index: 1; text-align: center;
-      padding: 48px 24px 36px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 48px 24px 80px; border-top: 1px solid rgba(255, 255, 255, 0.06);
       margin-top: 40px;
     }
     footer .brand { display: inline-block; margin-bottom: 8px; font-size: 17px; }
@@ -309,8 +390,8 @@
 </head>
 <body>
 
-  <!-- Background Starfield & Custom Cursor -->
-  <canvas id="starfield"></canvas>
+  <!-- Canvas Latar Permainan 2D & Custom Cursor -->
+  <canvas id="gameCanvas"></canvas>
   <div class="cursor-ring" id="cursorRing"></div>
   <div class="cursor-dot" id="cursorDot"></div>
 
@@ -330,13 +411,21 @@
 
   <!-- Hero Section -->
   <header id="home">
+    <div class="hud-tag">LVL.24 // ELECTRICAL ENGINEERING</div>
     <div class="hero-hello">Hello, I'm</div>
     <h1 class="hero-name">Viery Daniel Sianturi</h1>
-    <p class="hero-sub">Electrical Engineering Student &amp; <span>Control Systems Enthusiast</span></p>
+    <p class="hero-sub">
+      Electrical Engineering Student &amp; <span class="typed-role" id="typedRole"></span><span class="typed-cursor"></span>
+    </p>
 
+    <!-- Tombol Unik Cyber-Cut -->
     <div class="hero-cta-group">
-      <a href="#experience" class="btn-pill btn-glow">View My Resume <span>&#8599;</span></a>
-      <a href="#projects" class="btn-pill btn-dark-pill">See Projects</a>
+      <a href="#experience" class="btn-cyber btn-cyber-primary">
+        View My Resume <span>&#8599;</span>
+      </a>
+      <a href="#projects" class="btn-cyber btn-cyber-secondary">
+        <span class="btn-cyber-secondary-inner">See Projects</span>
+      </a>
     </div>
 
     <div class="scroll-indicator">
@@ -409,7 +498,6 @@
       </div>
 
       <div class="proj-grid">
-        <!-- Project 1 -->
         <div class="proj-card" onclick="openModal('dcs')">
           <div class="proj-thumb">
             <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="DCS Control System">
@@ -424,7 +512,6 @@
           </div>
         </div>
 
-        <!-- Project 2 -->
         <div class="proj-card" onclick="openModal('ph')">
           <div class="proj-thumb">
             <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="IoT Water Monitoring">
@@ -439,7 +526,6 @@
           </div>
         </div>
 
-        <!-- Project 3 -->
         <div class="proj-card" onclick="openModal('ikan')">
           <div class="proj-thumb">
             <img src="https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=900&q=80" alt="Embedded Automation">
@@ -454,7 +540,6 @@
           </div>
         </div>
 
-        <!-- Project 4 -->
         <div class="proj-card" onclick="openModal('dispenser')">
           <div class="proj-thumb">
             <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=900&q=80" alt="Sensor Circuit">
@@ -469,7 +554,6 @@
           </div>
         </div>
 
-        <!-- Project 5 -->
         <div class="proj-card" onclick="openModal('suhu')">
           <div class="proj-thumb">
             <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&w=900&q=80" alt="Thermal Monitoring">
@@ -484,7 +568,6 @@
           </div>
         </div>
 
-        <!-- Project 6 -->
         <div class="proj-card" onclick="openModal('sql')">
           <div class="proj-thumb">
             <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=80" alt="SQL Database">
@@ -501,11 +584,10 @@
       </div>
     </section>
 
-    <!-- About Me Section (Dengan Foto Berbingkai seperti Referensi) -->
+    <!-- About Me Section -->
     <section id="about">
       <div class="about-wrap">
         <div class="about-photo-box">
-          <!-- Pastikan Anda mengunggah foto Anda ke GitHub dengan nama foto.jpg -->
           <img src="foto.jpg" onerror="this.src='https://ui-avatars.com/api/?name=Viery+Daniel+Sianturi&background=1d63ed&color=fff&size=500'" alt="Viery Daniel Sianturi">
         </div>
 
@@ -537,7 +619,7 @@
       </div>
     </section>
 
-    <!-- Contact Info Section -->
+    <!-- Contact Info Section (Dengan Instagram Anda) -->
     <section id="contact">
       <div class="sec-title-wrap">
         <div class="sec-eyebrow">GET IN TOUCH</div>
@@ -568,19 +650,39 @@
           <span class="contact-arrow">&#8599;</span>
         </a>
 
-        <a href="javascript:void(0)" onclick="copyPortfolio(this)" class="contact-card">
+        <a href="https://www.instagram.com/v.veryy_?cnvx=MWtrYngxcGZ5NGJ0aA==" target="_blank" class="contact-card">
           <div class="contact-left">
-            <div class="contact-icon"><i class="fas fa-link"></i></div>
+            <div class="contact-icon"><i class="fab fa-instagram"></i></div>
             <div>
-              <h4>Portfolio URL</h4>
-              <span id="copyLabel">veryyystr.github.io</span>
+              <h4>Instagram</h4>
+              <span>@v.veryy_</span>
             </div>
           </div>
-          <span class="contact-arrow"><i class="fas fa-copy"></i></span>
+          <span class="contact-arrow">&#8599;</span>
         </a>
       </div>
     </section>
 
+  </div>
+
+  <!-- Floating Music Player -->
+  <div class="music-widget" id="musicWidget">
+    <button class="music-play-btn" id="playPauseBtn" title="Putar / Jeda Lagu">
+      <i class="fas fa-play" id="playIcon"></i>
+    </button>
+    <div class="music-meta">
+      <span class="music-title" id="trackTitle">lagu.mp3</span>
+      <span class="music-sub" id="trackStatus">READY TO PLAY</span>
+    </div>
+    <div class="eq-bars">
+      <span></span><span></span><span></span>
+    </div>
+    <label class="music-upload-btn" title="Pilih lagu dari perangkat Anda">
+      <i class="fas fa-folder-open"></i>
+      <input type="file" id="audioFileInput" accept="audio/*" style="display:none;">
+    </label>
+    <!-- Unggah file lagu Anda ke GitHub dengan nama lagu.mp3 -->
+    <audio id="bgAudio" src="lagu.mp3" loop></audio>
   </div>
 
   <!-- Footer -->
@@ -606,10 +708,40 @@
   </div>
 
   <script>
-    // 1. Custom Cursor Follower (Lingkaran + Titik Biru Mengikuti Mouse)
+    // 1. Efek Mengetik pada Subjudul Hero
+    const roles = [
+      "Control Systems Enthusiast",
+      "Industrial Automation & DCS",
+      "Embedded Systems & IoT",
+      "Instrumentation Engineer"
+    ];
+    let rIdx = 0, cIdx = 0, isDel = false;
+    const typedEl = document.getElementById("typedRole");
+
+    function typeLoop() {
+      const currentWord = roles[rIdx];
+      typedEl.textContent = isDel
+        ? currentWord.substring(0, cIdx--)
+        : currentWord.substring(0, cIdx++);
+
+      if (!isDel && cIdx === currentWord.length + 1) {
+        isDel = true;
+        setTimeout(typeLoop, 1700);
+        return;
+      }
+      if (isDel && cIdx === 0) {
+        isDel = false;
+        rIdx = (rIdx + 1) % roles.length;
+      }
+      setTimeout(typeLoop, isDel ? 40 : 75);
+    }
+    typeLoop();
+
+    // 2. Custom Cursor Follower
     const ring = document.getElementById('cursorRing');
     const dot = document.getElementById('cursorDot');
-    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let ringX = mouseX, ringY = mouseY;
 
     window.addEventListener('mousemove', e => {
       mouseX = e.clientX;
@@ -627,36 +759,142 @@
     }
     animateCursor();
 
-    // 2. Background Starfield Halus
-    const canvas = document.getElementById('starfield');
+    // 3. Background Latar Permainan 2D (2D Cyber Arcade Horizon + Drones + Particles)
+    const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
+    let gridOffset = 0;
     let stars = [];
-    function resizeCanvas() {
+    let drones = [];
+
+    function initGameBg() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
-      stars = Array.from({ length: 70 }, () => ({
+      stars = Array.from({ length: 65 }, () => ({
         x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.3 + 0.3,
-        a: Math.random() * 0.5 + 0.15
+        y: Math.random() * (canvas.height * 0.72),
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 0.35 + 0.1
+      }));
+      drones = Array.from({ length: 4 }, (_, i) => ({
+        x: Math.random() * canvas.width,
+        y: 120 + i * 110,
+        vx: (i % 2 === 0 ? 1 : -1) * (0.6 + Math.random() * 0.5),
+        size: 10
       }));
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', initGameBg);
+    initGameBg();
 
-    function drawStars() {
+    function drawGameBg() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(s => {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(148, 197, 255, ${s.a})`;
-        ctx.fill();
-      });
-      requestAnimationFrame(drawStars);
-    }
-    drawStars();
 
-    // 3. Active Navbar on Scroll
+      // Bintang Pixel 2D Bergerak
+      stars.forEach(s => {
+        s.x -= s.speed;
+        if (s.x < 0) s.x = canvas.width;
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.35)';
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+      });
+
+      // Pesawat / Drone Patroli 2D Sederhana
+      drones.forEach(d => {
+        d.x += d.vx;
+        if (d.x > canvas.width + 40) d.x = -40;
+        if (d.x < -40) d.x = canvas.width + 40;
+
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        if (d.vx < 0) ctx.scale(-1, 1);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(12, 0);
+        ctx.lineTo(-8, -6);
+        ctx.lineTo(-4, 0);
+        ctx.lineTo(-8, 6);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Jejak thruster 2D
+        ctx.fillStyle = 'rgba(34, 211, 238, 0.3)';
+        ctx.fillRect(-14, -1.5, 6, 3);
+        ctx.restore();
+      });
+
+      // Lantai Grid Perspektif Game 2D di Bagian Bawah
+      const horizonY = canvas.height * 0.76;
+      const bottomY = canvas.height;
+      ctx.strokeStyle = 'rgba(37, 99, 235, 0.16)';
+      ctx.lineWidth = 1;
+
+      // Garis horizontal bergerak mendekat
+      gridOffset = (gridOffset + 0.45) % 36;
+      for (let y = horizonY + gridOffset; y < bottomY; y += 36) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvas.width, y);
+        ctx.stroke();
+      }
+
+      // Garis perspektif vertikal
+      const centerX = canvas.width / 2;
+      for (let i = -10; i <= 10; i++) {
+        ctx.beginPath();
+        ctx.moveTo(centerX + i * 45, horizonY);
+        ctx.lineTo(centerX + i * 160, bottomY);
+        ctx.stroke();
+      }
+
+      // Garis cakrawala bercahaya
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      ctx.lineTo(canvas.width, horizonY);
+      ctx.stroke();
+
+      requestAnimationFrame(drawGameBg);
+    }
+    drawGameBg();
+
+    // 4. Pemutar Lagu (Music Player)
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const widget = document.getElementById('musicWidget');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackStatus = document.getElementById('trackStatus');
+    const fileInput = document.getElementById('audioFileInput');
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playIcon.className = 'fas fa-pause';
+          widget.classList.add('playing');
+          trackStatus.textContent = 'NOW PLAYING';
+        }).catch(() => {
+          trackStatus.textContent = 'UPLOAD MP3 ->';
+        });
+      } else {
+        audio.pause();
+        playIcon.className = 'fas fa-play';
+        widget.classList.remove('playing');
+        trackStatus.textContent = 'PAUSED';
+      }
+    });
+
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) {
+        audio.src = URL.createObjectURL(file);
+        trackTitle.textContent = file.name.replace(/\.[^/.]+$/, "");
+        audio.play();
+        playIcon.className = 'fas fa-pause';
+        widget.classList.add('playing');
+        trackStatus.textContent = 'NOW PLAYING';
+      }
+    });
+
+    // 5. Active Navbar on Scroll
     const sections = document.querySelectorAll('header[id], section[id]');
     const navItems = document.querySelectorAll('.nav-item');
     window.addEventListener('scroll', () => {
@@ -670,7 +908,7 @@
       });
     });
 
-    // 4. Data Modal Detail Proyek
+    // 6. Modal Detail Proyek
     const db = {
       dcs: {
         tag: "DCS • Case Study & Control Logic",
@@ -726,13 +964,6 @@
       document.getElementById('modal').classList.add('open');
     }
     function closeModal() { document.getElementById('modal').classList.remove('open'); }
-
-    function copyPortfolio() {
-      navigator.clipboard.writeText('https://veryyystr.github.io');
-      const lbl = document.getElementById('copyLabel');
-      lbl.textContent = 'Link Tersalin!';
-      setTimeout(() => lbl.textContent = 'veryyystr.github.io', 1800);
-    }
   </script>
 </body>
 </html>
